@@ -17,7 +17,7 @@ try{
 let {action,device,details,email,password,token,credential,code,month,expectedAccount,data,revision,business,person,scope,op}=await req.json()
 if(!['pushInfo','pushOn','pushOff','pushTest','heartbeat','status','login','logout','join','report','signup','read','save','invite','reset','rotate','google','connect-google','google-config'].includes(action))return respond({},400)
 let session=req.headers.get('cookie')?.match(/(?:^|; *)__Host-hf360=([a-f0-9]{64})(?:;|$)/)?.[1]
-let resp=await fetch(target+'/partner-service',{method:'POST',redirect:'manual',headers:{'Content-Type':'application/json','OAI-Sites-Authorization':'Bearer '+env.OWNER_SERVICE},body:JSON.stringify({action,device,details,email,password,token,credential,code,session,month,expectedAccount,data,revision,business,person,scope,op})})
+let resp=await (env.OWNER?env.OWNER.fetch.bind(env.OWNER):fetch)(target+'/partner-service',{method:'POST',redirect:'manual',headers:{'Content-Type':'application/json','OAI-Sites-Authorization':'Bearer '+env.OWNER_SERVICE},body:JSON.stringify({action,device,details,email,password,token,credential,code,session,month,expectedAccount,data,revision,business,person,scope,op})})
 if(!resp.headers.get('content-type')?.includes('application/json'))return respond({error:'Service unavailable'},503)
 let {sessionKey,...body}=await resp.json()
 let cookie=sessionKey||action==='logout'||(action==='reset'&&resp.ok)?'__Host-hf360='+(sessionKey||'')+'; Secure; Path=/; HttpOnly; SameSite=Strict; Max-Age='+(sessionKey?28800:0):null

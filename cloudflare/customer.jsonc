@@ -1,0 +1,9 @@
+{
+ "name": "finance-360",
+ "main": "../customer/dist/server/index.js",
+ "compatibility_date": "2026-12-01",
+ "workers_dev": true,
+ "preview_urls": false,
+ "observability": {"enabled": true},
+ "services": [{"binding": "OWNER", "service": "finance-360-owner", "entrypoint": "CustomerGate"}]
+}

@@ -23,7 +23,7 @@ async function pushRecord(dev,message){
 async function deliver(env,dev,message){
  let jwk=JSON.parse(env.PUSH_SIGNING_KEY),alg={name:'ECDSA',namedCurve:'P-256'}
  let key=await crypto.subtle.importKey('jwk',jwk,alg,false,['sign'])
- let claims={aud:new URL(dev.endpoint).origin,exp:Math.floor(Date.now()/1000)+36000,sub:'https://hasib-partners.hasib-khan-4982.chatgpt.site/'}
+ let claims={aud:new URL(dev.endpoint).origin,exp:Math.floor(Date.now()/1000)+36000,sub:env.PUBLIC_URL||'https://hasib-partners.hasib-khan-4982.chatgpt.site/'}
  let jwt=to64(encoded(JSON.stringify({typ:'JWT',alg:'ES256'})))+'.'+to64(encoded(JSON.stringify(claims)))
  let sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},key,encoded(jwt))
  let result=await fetch(dev.endpoint,{method:'POST',redirect:'manual',headers:{Authorization:'vapid t='+jwt+'.'+to64(sig)+', k='+to64(rawPoint(jwk)),TTL:message.test?'120':'14400','Content-Type':'application/octet-stream','Content-Encoding':'aes128gcm',Urgency:'normal'},body:await pushRecord(dev,message),signal:AbortSignal.timeout(9000)})

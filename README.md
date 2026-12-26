@@ -36,3 +36,15 @@ For a separate hosted installation use two isolated HTTPS services. Keep owner b
 Select Violet, Mint or Gold, and light or dark, on the login screen. New visitors follow the device's light or dark setting. The public dashboard and shared reports follow the last selection on this browser. The palette icon or Settings → Appearance changes it. The separate owner service uses its own origin and remembers its own choice. Motion follows the device preference.
 
 Open http://127.0.0.1:3600/demo for a sample dashboard. It uses fictional fixtures, no live records, and disables API requests. Use the main customer address for real sign-up and testing. The old hosting addresses remain in the gateway and invitation code for existing links. Configure these destinations if migrating.
+
+## Cloudflare
+
+cloudflare/ runs both services as Workers with one D1 database. customer.jsonc is the public site. It reaches the owner service through a private service binding, so no OWNER_SERVICE token is needed. The owner pages require Cloudflare Access: owner.js checks its signed identity and answers 403 to everyone until ACCESS_TEAM and ACCESS_AUD are set. The 09:00 Dhaka reminder runs as a cron trigger.
+
+1. `npx wrangler login`, then `npx wrangler d1 create finance-360`. Put the returned id and the public address in cloudflare/owner.jsonc.
+2. `npm test` in owner and customer builds both services. `node cloudflare/test-access.mjs` checks the owner gate.
+3. `npx wrangler d1 migrations apply finance-360 --remote -c cloudflare/owner.jsonc`
+4. Deploy cloudflare/owner.jsonc first, set the secrets OWNER_CONTACT, PEPPER and PUSH_SIGNING_KEY on it, then deploy cloudflare/customer.jsonc.
+5. Keep a private backup of PEPPER. Without it no existing password works.
+
+Password hashing is deliberately heavy and can exceed the CPU limit of the Workers Free plan. Test sign-in on the live address before inviting people.
