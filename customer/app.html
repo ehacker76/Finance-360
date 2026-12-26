@@ -507,13 +507,13 @@ pop(start?t('Set up your profile','প্রোফাইল তৈরি কর�
 ${num('expected',t('Expected monthly income','মাসের আনুমানিক আয়'),start?0:d.expected)}
 ${start?`<p class=full>${t('Choose the wallets you use and enter their starting balances. Cash is included.','ওয়ালেট বেছে নিয়ে শুরুর ব্যালেন্স দাও। নগদ সবসময় থাকবে।')}</p>`+'<div class="seedChoices full">'+['Cash','bKash','Nagad','BRAC Bank'].map((n,i)=>`<div><label class=seedLabel><input type=checkbox checked ${i?'':'disabled'} onchange="this.form.elements.w${i}.disabled=!this.checked">${n}</label><input type=number name="w${i}" aria-label="${n} opening balance" step=".01" min="0" max="999999999999" value="0" required></div>`).join('')+'</div>':''}</div><p id=err class=neg></p><button class="primary space" id=saveProfile>${t('Save profile','প্রোফাইল সংরক্ষণ')}</button></form>`)
 let form=$('form'),input=$('#profilePicture'),clear=$('#clearPic'),label=$('#portrait'),save=$('#saveProfile'),error=$('#err')
-let preview=()=>{label.innerHTML=avatar(photo,form.elements.namedItem('name').value);clear.hidden=!photo}
+let updatePhoto=()=>{label.innerHTML=avatar(photo,form.elements.namedItem('name').value);clear.hidden=!photo}
 input.onchange=async()=>{let f=input.files[0];if(!f)return
 pending=true;save.disabled=clear.disabled=input.disabled=true;error.textContent=''
-try{photo=await portrait(f);preview()}catch{error.textContent=t('Choose a valid JPG, PNG or WebP under 8 MB.','৮ MB-এর মধ্যে JPG, PNG বা WebP ফাইল দাও।')}
+try{photo=await portrait(f);updatePhoto()}catch{error.textContent=t('Choose a valid JPG, PNG or WebP under 8 MB.','৮ MB-এর মধ্যে JPG, PNG বা WebP ফাইল দাও।')}
 finally{input.value='';pending=false;save.disabled=clear.disabled=input.disabled=false}}
-clear.onclick=()=>{photo='';preview()}
-form.elements.namedItem('name').oninput=preview
+clear.onclick=()=>{photo='';updatePhoto()}
+form.elements.namedItem('name').oninput=updatePhoto
 form.onsubmit=async e=>{e.preventDefault();if(pending||busy)return;let f=Object.fromEntries(new FormData(form)),next=start?fresh():structuredClone(d);next.name=f.name.trim();if(!next.name){error.textContent=t('Enter a name','নাম দাও');return}
 next.avatar=photo;next.expected=+f.expected;if(start)next.wallets=['Cash','bKash','Nagad','BRAC Bank'].flatMap((name,i)=>f['w'+i]===undefined?[]:[{name,amount:+f['w'+i],id:uid()}])
 save.disabled=true;await commit(next,'Profile');if(d===next){try{sessionStorage.removeItem('setup-'+account)}catch{}}save.disabled=false}
