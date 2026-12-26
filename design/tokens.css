@@ -1,0 +1,31 @@
+/* Colour, type and mode tokens. Every page includes this file. */
+@font-face{font-family:Anek;src:url(/fonts/anek-latin.woff2) format('woff2');font-weight:100 800;font-stretch:75% 125%;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2009,U+2013-2014,U+2018-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2212}
+@font-face{font-family:Anek;src:url(/fonts/anek-bangla.woff2) format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+964-965,U+980-9FF,U+200C-200D,U+25CC}
+:root{
+--bg:#f3f1f8;--card:#fff;--sunk:#f0edf7;--ink:#1c1730;--mut:#625c78;--line:#e0dcec;
+--g:#5a3fa8;--deep:#fff;--soft:#ebe5fa;--note:#3a2578;--note2:#4a3190;--noteink:#fff;--notemut:#d3c8f2;--engrave:#b7a2f0;
+--in:#0b7a5b;--r:#bb3d28;--warn:#8f5d00;--warnbg:#fdf0d5;
+--shade:0 1px 2px #1c173010,0 12px 28px -18px #1c173038;color-scheme:light}
+:root[data-skin="1"]{--bg:#eff5f2;--sunk:#eaf2ee;--ink:#10261f;--mut:#4f675e;--line:#d6e3dd;--g:#0a6a54;--soft:#dcf0e8;--note:#0b4a3d;--note2:#11604f;--notemut:#bfe3d6;--engrave:#7fcdb4}
+:root[data-skin="2"]{--bg:#f4f3f0;--sunk:#efede8;--ink:#272115;--mut:#6b6250;--line:#e2ddd1;--g:#80540c;--soft:#f5e8ca;--note:#4d3209;--note2:#654410;--notemut:#ecd9b2;--engrave:#d9b066}
+:root[data-mode=dark]{
+--bg:#14111e;--card:#1e1a2c;--sunk:#272238;--ink:#f1eefa;--mut:#aca5c4;--line:#342e49;
+--g:#bba8f5;--deep:#1c1235;--soft:#33295a;--note:#38257a;--note2:#46308f;
+--in:#5fd0a8;--r:#ff9684;--warn:#f2c063;--warnbg:#3b2f17;
+--shade:0 1px 2px #0004;color-scheme:dark}
+:root[data-mode=dark][data-skin="1"]{--bg:#0e1714;--card:#16231f;--sunk:#1d2d28;--ink:#eaf5f0;--mut:#9db5ab;--line:#28403a;--g:#74d3b4;--deep:#062019;--soft:#17443a;--note:#0c4a3d;--note2:#135f4f}
+:root[data-mode=dark][data-skin="2"]{--bg:#171510;--card:#221f18;--sunk:#2c281f;--ink:#f7f1e4;--mut:#b9ae99;--line:#3b3528;--g:#e6bd6c;--deep:#251803;--soft:#46350f;--note:#543709;--note2:#6b4811}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Anek,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;font-weight:650;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:18px;font-weight:650;line-height:1.3}
+h3{font-size:16px;font-weight:650}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+[hidden]{display:none!important}
+a{color:var(--g)}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

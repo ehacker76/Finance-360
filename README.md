@@ -1,4 +1,4 @@
-# Finance 360° — glass edition
+# Finance 360°
 
 ## Windows-এ চালানো
 
@@ -18,6 +18,7 @@ The launcher builds both Workers and connects them in-process. It binds loopback
 
 - customer/index.html — public login, sign-up, profile photo, partner entry and recovery.
 - customer/app.html and owner/index.html — customer and private dashboards, loans, budgets, goals, businesses, partner statements and notifications. English by default. Switch language in settings. The red count and read markers are browser-local per account and month. They do not settle debts or cancel push reminders. Changing alert wording or language may mark items unread again.
+- design/ — shared look for every page: tokens.css (colours, type, light and dark), theme.css (layout and components), ui.js (overview, charts, search, appearance), skin.js (theme choice and the engraved pattern) and fonts/ (Anek Bangla, SIL Open Font License). The embed scripts inline these into both services, so change a style once here.
 - customer/worker/index.js — public gateway, session cookie and service worker.
 - owner/worker/ — private API, authentication, admin, partner permissions, statements and Web Push.
 - owner/drizzle/ — ordered migrations 0000–0006. data/finance.sqlite is the initialized empty SQLite database. Run node start.mjs --init to initialize a new database or apply pending migrations. user_version tracks the number applied. No demo records are persisted at delivery.
@@ -32,6 +33,6 @@ For a separate hosted installation use two isolated HTTPS services. Keep owner b
 
 ## Themes and demonstration
 
-Select Purple Glass, Mint Growth or Gold Vault on the login screen. The public dashboard and shared reports follow the last selection on this browser. The palette icon or Settings → Appearance changes it. The separate owner service uses its own origin and remembers its own choice. Motion follows the device preference.
+Select Violet, Mint or Gold, and light or dark, on the login screen. New visitors follow the device's light or dark setting. The public dashboard and shared reports follow the last selection on this browser. The palette icon or Settings → Appearance changes it. The separate owner service uses its own origin and remembers its own choice. Motion follows the device preference.
 
 Open http://127.0.0.1:3600/demo for a sample dashboard. It uses fictional fixtures, no live records, and disables API requests. Use the main customer address for real sign-up and testing. The old hosting addresses remain in the gateway and invitation code for existing links. Configure these destinations if migrating.
