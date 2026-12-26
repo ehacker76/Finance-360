@@ -33,7 +33,7 @@ For a separate hosted installation use two isolated HTTPS services. Keep owner b
 
 ## Themes and demonstration
 
-Select Violet, Mint or Gold, and light or dark, on the login screen. New visitors follow the device's light or dark setting. The public dashboard and shared reports follow the last selection on this browser. The palette icon or Settings → Appearance changes it. The separate owner service uses its own origin and remembers its own choice. Motion follows the device preference.
+Select Purple Glass, Mint Growth or Gold Vault on the login screen. Purple and Gold open dark and Mint opens light; the sun or moon button switches mode. The public dashboard and shared reports follow the last selection on this browser. The palette icon or Settings → Appearance changes it. The separate owner service uses its own origin and remembers its own choice. Motion follows the device preference.
 
 Open http://127.0.0.1:3600/demo for a sample dashboard. It uses fictional fixtures, no live records, and disables API requests. Use the main customer address for real sign-up and testing. The old hosting addresses remain in the gateway and invitation code for existing links. Configure these destinations if migrating.
 
