@@ -1,5 +1,5 @@
 {
- "name": "finance-360-owner",
+ "name": "owner",
  "main": "owner.js",
  "compatibility_date": "2026-12-01",
  "workers_dev": true,
@@ -7,7 +7,7 @@
  "observability": {"enabled": true},
  // Secrets, set outside this file: OWNER_CONTACT, PEPPER, PUSH_SIGNING_KEY, GOOGLE_CLIENT_ID (optional)
  // ACCESS_TEAM and ACCESS_AUD come from the Cloudflare Access application. Empty means nobody can open the owner pages.
- "vars": {"PUBLIC_URL": "https://finance-360.example.workers.dev", "ACCESS_TEAM": "", "ACCESS_AUD": ""},
+ "vars": {"PUBLIC_URL": "https://app.finance-360.workers.dev", "ACCESS_TEAM": "", "ACCESS_AUD": ""},
  "triggers": {"crons": ["*/10 3 * * *"]},
- "d1_databases": [{"binding": "DB", "database_name": "finance-360", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../owner/drizzle"}]
+ "d1_databases": [{"binding": "DB", "database_name": "finance-360", "database_id": "5239bfdf-a86b-44b4-bbaf-3ec16975aba4", "migrations_dir": "../owner/drizzle"}]
 }
