@@ -1,5 +1,5 @@
 /* Shared dashboard interface: overview, charts, search and appearance. Reads the ledger, never changes it. */
-const uiIcons={search:'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16 16l5 5',palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.7-1.5.3-3 2-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.1M10 7.5h.1M15 7.5h.1',next:'M9 6l6 6-6 6',prev:'M15 6l-6 6 6 6',up:'M4 17l6-6 4 4 6-8M15 7h5v5',down:'M4 7l6 6 4-4 6 8M15 17h5v-5'}
+const uiIcons={search:'M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16 16l5 5',palette:'M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.7-1.5.3-3 2-3H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10zM7.5 12h.1M10 7.5h.1M15 7.5h.1',next:'M9 6l6 6-6 6',prev:'M15 6l-6 6 6 6',in:'M17 7L7 17M8 8v9h9',out:'M7 17L17 7M8 7h9v9',up:'M4 17l6-6 4 4 6-8M15 7h5v5',down:'M4 7l6 6 4-4 6 8M15 17h5v-5'}
 for(const k in uiIcons){icons.push(uiIcons[k]);uiIcons[k]=icons.length-1}
 
 const secret=v=>hidden?'••••••':money(v)
@@ -19,6 +19,18 @@ function versus(now,f){
  return `<b class="${good?'pos':'neg'}">${pct===0?t('Same','সমান'):digits(Math.abs(pct))+'% '+(pct>0?t('more','বেশি'):t('less','কম'))}</b> `+(m===current?t('than this point last month','গত মাসের এই সময়ের চেয়ে'):t('than the month before','আগের মাসের চেয়ে'))
 }
 
+/* The balance counts up once, when the dashboard first opens. */
+let counted=false
+function countUp(to){
+ if(counted||hidden||calm||typeof requestAnimationFrame!=='function')return
+ counted=true;let start=0
+ let step=now=>{
+  let el=$('#noteSum');if(!el||hidden)return
+  start||=now;let p=Math.min(1,(now-start)/1100)
+  el.textContent=money(p<1?Math.round(to*(1-(1-p)**4)):to);if(p<1)requestAnimationFrame(step)
+ }
+ requestAnimationFrame(step)
+}
 function noteCard(v){
  let last=new Date(+m.slice(0,4),+m.slice(5),0).getDate(),days=last-(+today.slice(-2))+1
  let safe=''
@@ -27,7 +39,8 @@ function noteCard(v){
   ?`<div><small>${t('Safe to spend each day','প্রতিদিন নিরাপদে খরচ করা যায়')}</small><strong>${secret(Math.floor(v.free/days))}</strong><small>${t('until '+date(m+'-'+last),date(m+'-'+last)+' পর্যন্ত')}</small></div>`
   :`<div><small>${t('Nothing left to spend safely','নিরাপদে খরচ করার মতো কিছু নেই')}</small><strong>${t('Short by ','ঘাটতি ')+secret(-v.free)}</strong></div>`
  else safe=`<div><small>${t('Left after commitments','সব দায় বাদে থাকে')}</small><strong>${secret(v.free)}</strong></div>`
- return `<section class=note>${rosette()}<div class=noteTop>${m===current?t('Total balance','মোট ব্যালেন্স'):t('Balance at the end of ','শেষ ব্যালেন্স, ')+monthName(m)}<button class=icon aria-pressed="${hidden}" aria-label="${hidden?t('Show amounts','টাকার অঙ্ক দেখাও'):t('Hide amounts','টাকার অঙ্ক লুকাও')}" onclick="hidden=!hidden;render()">${ic(26,20)}</button></div><div class=noteSum>${secret(v.bal)}</div><div class=safe>${safe}${btn(t('See how','হিসাব দেখো'),'explainSafe()','')}</div></section>`
+ countUp(v.bal)
+ return `<section class=note>${bankScene()}<div class=noteTop>${m===current?t('Total balance','মোট ব্যালেন্স'):t('Balance at the end of ','শেষ ব্যালেন্স, ')+monthName(m)}<button class=icon aria-pressed="${hidden}" aria-label="${hidden?t('Show amounts','টাকার অঙ্ক দেখাও'):t('Hide amounts','টাকার অঙ্ক লুকাও')}" onclick="hidden=!hidden;render()">${ic(26,20)}</button></div><div class=noteSum id=noteSum>${secret(v.bal)}</div><div class=safe>${safe}${btn(t('See how','হিসাব দেখো'),'explainSafe()','')}</div></section>`
 }
 let safeParts={}
 function explainSafe(){
@@ -35,14 +48,27 @@ function explainSafe(){
  pop(t('What you can safely spend','নিরাপদে কত খরচ করা যায়'),`<p>${t('Your balance, less money that already has a job.','ব্যালেন্স থেকে যে টাকার কাজ আগেই ঠিক করা, তা বাদ।')}</p><div class=sums>${line(t('Total balance','মোট ব্যালেন্স'),v.bal)}${line(t('Saved for goals','লক্ষ্যের জন্য জমা'),-v.reserve)}${line(t('Unpaid bills this month','এই মাসের বাকি বিল'),-v.pending)}${line(t('Borrowed, still to repay','ধার, এখনও শোধ বাকি'),-v.debt)}${line(t('Left after commitments','সব দায় বাদে থাকে'),v.free)}</div>${m===current&&v.free>0?`<p>${t(`Shared over ${days} remaining days, that is ${money(Math.floor(v.free/days))} a day.`,`বাকি ${days} দিনে ভাগ করলে প্রতিদিন ${money(Math.floor(v.free/days))}।`)}</p>`:''}`)
 }
 
+/* A smooth line through the middle of each column, in a 100 by 100 box. */
+const plotY=(v,top)=>4+v/top*90
+function curve(list,top){
+ let w=100/list.length,p=list.map((v,i)=>[(i+.5)*w,100-plotY(v,top)])
+ return p.map(([x,y],i)=>i?`C${(x-w/2).toFixed(2)} ${p[i-1][1].toFixed(2)} ${(x-w/2).toFixed(2)} ${y.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)}`:`M${x.toFixed(2)} ${y.toFixed(2)}`).join('')
+}
+const area=(list,top)=>curve(list,top)+`V100H${(50/list.length).toFixed(2)}Z`
+function spark(list,color){
+ let low=Math.min(0,...list),v=list.map(x=>x-low),top=Math.max(1,...v)
+ return `<svg class=spark aria-hidden=true viewBox="0 0 100 100" preserveAspectRatio="none" style="color:${color}"><path class=fill d="${area(v,top)}"/><path class=stroke d="${curve(v,top)}"/></svg>`
+}
 function monthCard({income,spent,saved}){
- let top=Math.max(income,spent)||1
- return `<section class="box month">${head(monthName(m))}<dl><div><dt>${kind(0)}</dt><dd class=pos>${secret(income)}</dd><small>${versus(income,inc)}</small></div><div><dt>${kind(1)}</dt><dd class=neg>${secret(spent)}</dd><small>${versus(spent,cost)}</small></div></dl>`+
- (income||spent?`<div class=split aria-hidden=true><i style="flex:${Math.min(spent,income||spent)/top};background:var(--r)"></i>${saved>0?`<i style="flex:${saved/top};background:var(--in)"></i>`:''}</div><small>${!income?t('No income recorded yet','এখনও আয় যোগ হয়নি'):saved>=0?t(`You kept ${secret(saved)}, ${Math.round(saved*100/income)}% of income`,`${secret(saved)} জমেছে, আয়ের ${Math.round(saved*100/income)}%`):t(`You spent ${secret(-saved)} more than you earned`,`আয়ের চেয়ে ${secret(-saved)} বেশি খরচ`)}</small>`:'')+'</section>'
+ let months=Array.from({length:6},(_,i)=>shift(m,i-5)),ins=months.map(h=>sum(period(h),inc)),outs=months.map(h=>sum(period(h),cost))
+ let tile=(name,icon,color,value,note,list)=>`<section class="box kpi" style="--tone:${color}"><span class=tile>${ic(icon)}</span><div><span>${name}</span><strong>${secret(value)}</strong><small>${note}</small></div>${hidden||!list.some(Boolean)?'':spark(list,color)}</section>`
+ return '<div class=kpis>'+tile(kind(0),uiIcons.in,'var(--in)',income,versus(income,inc),ins)+tile(kind(1),uiIcons.out,'var(--r)',spent,versus(spent,cost),outs)+
+ tile(t('Net savings','জমা'),19,'var(--g)',saved,!income?t('No income recorded yet','এখনও আয় যোগ হয়নি'):saved>=0?digits(Math.round(saved*100/income))+t('% of income','% আয়ের'):t('You spent more than you earned','আয়ের চেয়ে বেশি খরচ'),ins.map((v,i)=>v-outs[i]))+'</div>'
 }
 
+const walletTone=n=>[[/bkash|বিকাশ/i,'#ec4c8f'],[/nagad|নগদ/i,'#f98a3c'],[/rocket|রকেট/i,'#b06be0'],[/cash|নগদ টাকা|ক্যাশ/i,'#2fc793'],[/bank|ব্যাংক/i,'#6d97ff']].find(x=>x[0].test(n))?.[1]||'var(--g)'
 function purse(){
- return `<div class=purse>${d.wallets.map(w=>`<button onclick="edit('wallets','${esc(w.id)}')"><span>${w.firm?ic(8,16)+' '+esc(w.firm):esc(w.name)}</span><b class="${balance(w,m)<0?'neg':''}">${secret(balance(w,m))}</b></button>`).join('')}<button class=addWallet onclick="edit('wallets')">${ic(12)}${t('Add wallet','ওয়ালেট যোগ')}</button></div>`
+ return `<div class=purse>${d.wallets.map(w=>`<button onclick="edit('wallets','${esc(w.id)}')"><i class=tile style="--tone:${w.firm?'var(--g)':walletTone(w.name)}">${w.firm?ic(8,18):esc([...w.name||'?'][0].toUpperCase())}</i><span>${esc(w.firm||w.name)}</span><b class="${balance(w,m)<0?'neg':''}">${secret(balance(w,m))}</b></button>`).join('')}<button class=addWallet onclick="edit('wallets')">${ic(12)}${t('Add wallet','ওয়ালেট যোগ')}</button></div>`
 }
 
 /* Plain-language observations, most urgent first. Each one opens the page where it can be acted on. */
@@ -68,21 +94,27 @@ function hints(a,income,spent){
 }
 function openCategory(name){go(1);$('#query').value=name;filterTx()}
 
+function niceTop(v){let p=10**Math.floor(Math.log10(Math.max(4,v)/4));return [1,2,2.5,5,10].find(k=>k*p*4>=v)*p*4}
+const shortMoney=v=>digits(v>=1e7?+(v/1e7).toFixed(2)+'Cr':v>=1e5?+(v/1e5).toFixed(2)+'L':v>=1000?+(v/1000).toFixed(1)+'k':v)
 function chart(){
- let months=Array.from({length:range},(_,i)=>shift(m,i+1-range)),data=months.map(h=>[sum(period(h),inc),sum(period(h),cost)]),top=Math.max(1,...data.flat())
+ let months=Array.from({length:range},(_,i)=>shift(m,i+1-range)),data=months.map(h=>[sum(period(h),inc),sum(period(h),cost)]),top=niceTop(Math.max(1,...data.flat()))
  let say=(h,v)=>`<b>${monthName(h)}</b><span>${kind(0)} <b>${secret(v[0])}</b></span><span>${kind(1)} <b>${secret(v[1])}</b></span><span>${t('Kept','জমা')} <b>${secret(v[0]-v[1])}</b></span>`
- return `<div class=plot>${months.map((h,i)=>`<button aria-pressed="${h===m}" aria-label="${esc(monthName(h)+', '+kind(0)+' '+secret(data[i][0])+', '+kind(1)+' '+secret(data[i][1]))}" onclick="changeMonth('${h}')" onpointerenter="readMonth(this)" onfocus="readMonth(this)" data-say="${esc(say(h,data[i]))}"><span><i class=in style="height:${data[i][0]/top*100}%"></i><i class=out style="height:${data[i][1]/top*100}%"></i></span>${date(h+'-01',{month:range>6&&innerWidth<600?'narrow':'short'})}</button>`).join('')}</div><div class=readout id=readout>${say(m,data[range-1])}</div>`
+ let lines=['in','out'].map((k,j)=>{let v=data.map(x=>Math.max(0,x[j]));return `<g class=${k}><linearGradient id=fade${j} x2=0 y2=1><stop stop-color=currentColor stop-opacity=.34 /><stop offset=1 stop-color=currentColor stop-opacity=0 /></linearGradient><path class=fill style="fill:url(#fade${j})" d="${area(v,top)}"/><path class=stroke d="${curve(v,top)}"/></g>`}).join('')
+ return `<div class=plot><div class=axis aria-hidden=true>${[4,3,2,1,0].map(i=>`<span style="bottom:${plotY(i,4)}%">${hidden?'':shortMoney(top*i/4)}</span>`).join('')}</div><svg aria-hidden=true viewBox="0 0 100 100" preserveAspectRatio="none">${lines}</svg>${months.map((h,i)=>`<button aria-pressed="${h===m}" aria-label="${esc(monthName(h)+', '+kind(0)+' '+secret(data[i][0])+', '+kind(1)+' '+secret(data[i][1]))}" onclick="changeMonth('${h}')" onpointerenter="readMonth(this)" onfocus="readMonth(this)" data-say="${esc(say(h,data[i]))}"><span><i class=in style="bottom:${plotY(Math.max(0,data[i][0]),top)}%"></i><i class=out style="bottom:${plotY(Math.max(0,data[i][1]),top)}%"></i></span>${date(h+'-01',{month:range>6&&innerWidth<600?'narrow':'short'})}</button>`).join('')}</div><div class=readout id=readout>${say(m,data[range-1])}</div>`
 }
 function readMonth(el){$('#readout').innerHTML=el.dataset.say}
 function cashFlow(){
  return '<section class="box flow">'+(head(t('Cash flow','আয় ও খরচ'),`<select class="auto pill" aria-label="${t('Months shown','কত মাস')}" onchange="range=+this.value;render()">${[3,6,12].map(n=>`<option value=${n} ${n===range?'selected':''}>${t(n+' months',n+' মাস')}</option>`).join('')}</select>`)+`<p><span class=legend style="background:var(--in)"></span>${kind(0)} &nbsp; <span class=legend style="background:var(--r)"></span>${kind(1)}</p>`+chart())+'</section>'
 }
 let spendCats=[]
+const sliceTone=['#00b48f','#5b86f7','#ffab45','#a07af2','#f07a93','#8c96b3']
 function spending(a,spent){
- let list=group(a,x=>x.cat,cost).filter(x=>x.amount>0),rest=list.length>6?list.splice(5):[];spendCats=list.map(x=>x.name)
- return box(head(t('Where it went','টাকা কোথায় গেল'),btn(t('Budgets','বাজেট'),'go(4)','pill'))+`<div class=spend>${list.map((x,i)=>{
+ let list=group(a,x=>x.cat,cost).filter(x=>x.amount>0),rest=list.length>6?list.splice(5):[],whole=sum(list)+sum(rest)||1,from=0;spendCats=list.map(x=>x.name)
+ let arc=(v,i)=>{let size=v/whole*100,at=from;from+=size;return `<circle cx=50 cy=50 r=41 pathLength=100 stroke="${sliceTone[i]}" stroke-dasharray="${Math.max(.4,size-1.1)} 100" stroke-dashoffset="${-at}"/>`}
+ let ring=[...list.map(x=>x.amount),...rest.length?[sum(rest)]:[]].map(arc).join('')
+ return box(head(t('Where it went','টাকা কোথায় গেল'),btn(t('Budgets','বাজেট'),'go(4)','pill'))+`<div class=breakdown><div class=donut><svg aria-hidden=true viewBox="0 0 100 100">${ring}</svg><div><small>${t('Total','মোট')}</small><b>${secret(spent)}</b></div></div><div class=spend>${list.map((x,i)=>{
   let limit=d.budgets.find(b=>b.name===x.name)?.amount,over=limit&&x.amount>limit
-  return `<button onclick="openCategory(spendCats[${i}])">${row('<span>'+esc(catName(x.name))+'</span>','<b>'+secret(x.amount)+'</b>')}${bar(x.amount/list[0].amount*100,over?'var(--r)':'var(--g)')}<small class="${over?'neg':''}">${digits(Math.round(x.amount*100/spent))}%${limit?', '+(over?t('over the limit of ','সীমা পেরিয়েছে, সীমা '):t('limit ','সীমা '))+secret(limit):''}</small></button>`}).join('')}${rest.length?row(`<span class=mut>${digits(rest.length)+t(' more categories',' টি আরও খাত')}</span>`,'<b>'+secret(sum(rest))+'</b>'):''}</div>`)
+  return `<button onclick="openCategory(spendCats[${i}])"><i class=legend style="background:${sliceTone[i]}"></i><span>${esc(catName(x.name))}<small class="${over?'neg':''}">${secret(x.amount)}${limit?(over?t(', over ',', সীমা পেরিয়েছে '):t(' of ',' / '))+secret(limit):''}</small></span><b>${digits(Math.round(x.amount*100/whole))}%</b></button>`}).join('')}${rest.length?`<div><i class=legend style="background:${sliceTone[5]}"></i><span>${digits(rest.length)+t(' more categories',' টি আরও খাত')}<small>${secret(sum(rest))}</small></span><b>${digits(Math.round(sum(rest)*100/whole))}%</b></div>`:''}</div></div>`)
 }
 
 function comingUp(){
@@ -142,12 +174,13 @@ function useFind(i){let run=finds[i];modal.close();run()}
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&ready&&!portalActive){e.preventDefault();if(!modal.open)finder()}})
 
 /* Appearance */
-const skinLabel=i=>bn?['বেগুনি','মিন্ট','সোনালি'][i]:skinNames[i],modeLabel=k=>({auto:t('Match device','ডিভাইসের মতো'),light:t('Light','লাইট'),dark:t('Dark','ডার্ক')})[k]
+const skinLabel=i=>bn?['পার্পল গ্লাস','মিন্ট গ্রোথ','গোল্ড ভল্ট'][i]:skinNames[i],modeLabel=k=>({theme:t('Original','আসল রূপ'),light:t('Light','লাইট'),dark:t('Dark','ডার্ক')})[k]
 function themeMenu(){
- let notes=[['#3a2578','#b7a2f0'],['#0b4a3d','#7fcdb4'],['#4d3209','#d9b066']]
+ let notes=[['linear-gradient(120deg,#3b1f8f,#9b7bf2)','#e2d6ff'],['linear-gradient(120deg,#014e42,#23b68e)','#c9fbea'],['linear-gradient(120deg,#3b2509,#b98438)','#fbe3b0']]
  pop(t('Appearance','থিম'),`<div class=themePicks>${notes.map(([a,b],i)=>`<button class=themePick aria-pressed="${currentSkin()===i}" onclick="setSkin(${i})"><i style="background:${a};color:${b}">${rosette(3)}</i>${skinLabel(i)}</button>`).join('')}</div><div class=segment>${modeNames.map(k=>`<button aria-pressed="${currentMode()===k}" onclick="setMode('${k}')">${modeLabel(k)}</button>`).join('')}</div>`)
 }
-function setSkin(i){localStorage.hfLoginTheme=i;applySkin();render();modal.close();themeMenu()}
-function setMode(k){localStorage.hfMode=k;applySkin();render();modal.close();themeMenu()}
+function setSkin(i){localStorage.hfLoginTheme=i;localStorage.removeItem('hfMode');applySkin();render();modal.close();themeMenu()}
+function setMode(k){if(k==='theme')localStorage.removeItem('hfMode');else localStorage.hfMode=k;applySkin();render();modal.close();themeMenu()}
 function themeButton(){return `<button class=icon aria-label="${t('Appearance','থিম')}" title="${t('Appearance','থিম')}" onclick="themeMenu()">${ic(uiIcons.palette,21)}</button>`}
 function monthPicker(){return `<div class=row style="gap:2px"><button class=icon aria-label="${t('Previous month','আগের মাস')}" onclick="changeMonth(shift(m,-1))">${ic(uiIcons.prev,20)}</button>${btn(monthName(m),'pickMonth()','outline')}<button class=icon aria-label="${t('Next month','পরের মাস')}" onclick="changeMonth(shift(m,1))">${ic(uiIcons.next,20)}</button></div>`}
+if(!calm){document.documentElement.setAttribute?.('data-enter','');setTimeout(()=>document.documentElement.removeAttribute?.('data-enter'),1800)}

@@ -1,40 +1,74 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel=manifest href="/manifest.webmanifest"><title>Finance 360°</title>
 <link rel=icon href="/icon.svg"><style>/*TOKENS*/
-body{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-#front{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:40px clamp(28px,4vw,64px);background:var(--note);color:#fff}
-#front:before{content:"";position:absolute;inset:14px;border:1px solid var(--engrave);border-radius:14px;opacity:.38;pointer-events:none}
-#front .rosette{position:absolute;z-index:-1;width:min(88vh,900px);right:-30%;top:-14%;color:var(--engrave);opacity:.6;-webkit-mask:linear-gradient(35deg,transparent 36%,#000 60%);mask:linear-gradient(35deg,transparent 36%,#000 60%)}
-#front h2{max-width:11ch;font-size:clamp(42px,5vw,76px);font-weight:650;font-stretch:86%;line-height:1.02;letter-spacing:-.02em}
-#front p{max-width:38ch;margin-top:18px;font-size:19px;color:var(--notemut)}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
-.mark{display:flex;gap:3px;align-items:end;transform:skew(-12deg)}
-.mark i{width:5px;height:11px;border-radius:1.5px;background:var(--engrave)}
-.mark i+i{height:17px}.mark i+i+i{height:24px}
-#side{display:flex;flex-direction:column;min-width:0;padding:28px clamp(20px,4vw,56px)}
-#look{display:flex;justify-content:flex-end;align-items:center;gap:4px}
-#look button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:none;color:var(--mut)}
-#look button:hover{background:var(--sunk)}
-#look i{width:22px;height:22px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
-#look [aria-pressed=true] i{box-shadow:0 0 0 2px var(--g)}
-main{width:min(100%,400px);margin:auto;padding:28px 0}
-main.wide{width:min(100%,760px)}
-main h1{font-size:34px;margin-bottom:4px}
+body{display:flex;flex-direction:column;overflow-x:hidden}
+#top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 5vw;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700}
+.brand span{color:var(--g)}
+.mark{display:flex;gap:3px;align-items:end;transform:skew(-14deg)}
+.mark i{width:7px;height:17px;border-radius:2px;background:var(--g);box-shadow:0 0 16px var(--glow)}
+.mark i+i{height:25px}.mark i+i+i{height:33px}
+#look{display:flex;padding:4px;border:1px solid var(--line);border-radius:30px;background:var(--glass);box-shadow:var(--edge)}
+#look button{min-height:40px;padding:0 18px;border:0;border-radius:24px;background:none;color:var(--mut);font-weight:550;transition:background-color .3s,color .3s}
+#look button:hover{color:var(--ink)}
+#look [aria-pressed=true],#look [aria-pressed=true]:hover{background:var(--cta);color:var(--deep);box-shadow:0 6px 20px -6px var(--glow)}
+#tools{display:flex;gap:8px}
+#tools button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--glass);color:var(--ink)}
+#tools button:hover{border-color:var(--g);color:var(--g)}
+.stage{flex:1;display:flex;align-items:center;justify-content:space-evenly;gap:5vw;width:min(1200px,90vw);margin:auto;padding:12px 0 36px}
+#front{position:relative;width:50%;min-width:0}
+#front .scene{aspect-ratio:1.36}
+#front .bank{width:78%;left:8%;top:17%;transform:rotate(-12deg)}
+#front .bank.back{left:19%;top:14%;transform:rotate(12deg)}
+#front .coin{width:17%;right:5%;bottom:5%;transform:rotate(19deg)}
+#front .coin+.coin{width:11%;right:auto;left:2%;bottom:auto;top:5%;transform:rotate(-30deg)}
+#front .coin+.coin+.coin{width:7.5%;left:80%;top:3%;transform:rotate(12deg);animation-delay:-3s,-6s}
+#front h2{margin-top:14px;font-size:clamp(40px,4.6vw,68px);font-weight:750;font-stretch:88%;line-height:1.02;letter-spacing:-.025em}
+#front em{display:block;width:fit-content;font-style:normal;background:var(--cta);-webkit-background-clip:text;background-clip:text;color:transparent}
+.growth{display:none;position:relative;padding:22px 24px;border:1px solid var(--line);border-radius:26px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);box-shadow:var(--shade)}
+.growth b{display:block;margin:2px 0 14px;font-size:34px;font-weight:700;font-stretch:90%;line-height:1.15}
+.growth svg{display:block;width:100%;overflow:visible;color:var(--g)}
+.growth .trace{stroke-dasharray:900;filter:drop-shadow(0 6px 10px var(--glow))}
+.vault{display:none;position:fixed;left:50%;top:54%;width:max(88vw,860px);translate:-50% -50%;z-index:-1;color:#ddb369;pointer-events:none}
+[data-mode=light] .vault{color:#a87a2c}
+/* Mint Growth: the rising line leads, the card sits behind it */
+[data-skin="1"] .stage{flex-direction:row-reverse}
+[data-skin="1"] .growth{display:block;width:88%;margin:-24% 0 0 auto}
+[data-skin="1"] #front .scene{width:84%}
+[data-skin="1"] #front .coin:not(.coin+.coin){right:-9%;bottom:44%}
+[data-skin="1"] #front h2{margin-top:24px;font-size:clamp(34px,3.7vw,54px)}
+/* Gold Vault: sign in at the centre of the turning vault door */
+[data-skin="2"] .vault{display:block}
+[data-skin="2"] #front{position:fixed;inset:0;width:auto;z-index:-1}
+[data-skin="2"] #front :is(h2,.growth,.bank.back){display:none}
+[data-skin="2"] #front .scene{height:100%;aspect-ratio:auto}
+[data-skin="2"] #front .bank{width:min(23vw,340px);left:4.5vw;top:38%}
+[data-skin="2"] #front .coin{width:112px;right:14vw;bottom:20%}
+[data-skin="2"] #front .coin+.coin{width:74px;left:auto;right:9vw;bottom:auto;top:26%}
+[data-skin="2"] #front .coin+.coin+.coin{width:54px;right:auto;left:25vw;top:20%}
+main:not(.wide){position:relative;width:min(452px,46vw);padding:clamp(24px,2.8vw,38px);border:1px solid var(--line);border-radius:30px;background:var(--glass);box-shadow:var(--edge),0 34px 90px -20px #05031480;backdrop-filter:blur(24px) saturate(130%)}
+[data-mode=light] main:not(.wide){box-shadow:var(--edge),0 34px 80px -34px var(--glow)}
+main.wide{width:min(100%,760px);margin:auto}
+main h1{font-size:clamp(32px,3vw,42px);font-weight:700;letter-spacing:-.025em;margin-bottom:4px}
 p,small{color:var(--mut)}
 small{font-size:14px}
 label{display:block;margin-top:16px;font-size:15px;font-weight:550}
-input,select{width:100%;min-height:50px;margin-top:5px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;font-weight:400}
+input,select{width:100%;min-height:50px;margin-top:5px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,transparent);font-size:16px;font-weight:400;transition:box-shadow .25s,border-color .25s}
+option{background:var(--card)}
 input:hover,select:hover{border-color:var(--mut)}
-input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
+input:focus,select:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px var(--soft)}
 input::placeholder{color:var(--mut);opacity:.85}
-main button{min-height:50px;width:100%;margin-top:16px;padding:10px 16px;border:0;border-radius:10px;background:var(--g);color:var(--deep);font-weight:650}
-main button:hover:not(:disabled){background:color-mix(in srgb,var(--g) 88%,var(--ink))}
+main button{min-height:50px;width:100%;margin-top:16px;padding:10px 16px;border:0;border-radius:14px;background:var(--cta);color:var(--deep);font-weight:700;transition:transform .2s,filter .2s}
+#submitAuth{position:relative;overflow:hidden;min-height:54px;font-size:17px;box-shadow:inset 0 1px #ffffff66,0 14px 34px -12px var(--glow)}
+#submitAuth:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 37%,#ffffff66,transparent 61%);transform:translateX(-110%)}
+main button:hover:not(:disabled){filter:brightness(1.07)}
+#submitAuth:hover:not(:disabled){transform:translateY(-2px)}
 main button:disabled{opacity:.6}
 main button.alt,main button.alt:hover{background:none;border:1px solid var(--line);color:var(--g)}
 main #switch,main #switch:hover{border:0;color:var(--g)}
 #switch span{color:var(--mut);font-weight:450}
 .passwrap{position:relative}
 .passwrap input{padding-right:76px}
-main #eye,main #forgot,main #clearPhoto,main .retry{width:auto;min-height:44px;margin:0;padding:0 14px;background:none;color:var(--g);font-size:15px}
+main #eye,main #forgot,main #clearPhoto,main .retry,main #eye:hover:not(:disabled),main #forgot:hover:not(:disabled),main #clearPhoto:hover:not(:disabled){width:auto;min-height:44px;margin:0;padding:0 14px;background:none;color:var(--g);font-size:15px}
 main #eye{position:absolute;right:2px;top:8px}
 main #forgot{display:block;margin-left:auto;padding-right:0}
 .signupRow{display:flex;align-items:center;gap:14px;margin-top:16px}
@@ -53,41 +87,87 @@ main #clearPhoto{padding:0}
 .tag{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--g);font-size:15px;font-weight:600}
 main code{margin-top:16px;border-radius:10px;overflow-wrap:anywhere;color:#10261f}
 .tryDemo{display:block;margin-top:8px;padding:10px;text-align:center;font-weight:600;text-underline-offset:4px}
-.wide .box{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.wide .box{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--glass);box-shadow:var(--shade)}
 .wide .space,.space{margin-top:16px}
 .entry{display:flex;flex-wrap:wrap;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}
-footer{text-align:center;color:var(--mut);font-size:14px}
-body:has(.wide){display:block}
-body:has(.wide) #front{display:none}
-@media(max-width:860px){
-body{display:block}
-#front{display:block;padding:26px 24px 28px}
-#front:before{inset:8px}
-#front .rosette{width:330px;right:-110px;top:-60px}
-#front h2{margin-top:26px;font-size:36px;max-width:14ch}
-#front p{display:none}
-#side{padding:10px 20px 24px}
-main{padding:8px 0 24px}
+footer{padding:0 20px 22px;text-align:center;color:var(--mut);font-size:14px}
+footer:not(:has(#status:not(:empty))){visibility:hidden}
+#arrival{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:24px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px);color:var(--g);font-size:20px;font-weight:650}
+#arrival .mark{position:relative;width:96px;height:96px;justify-content:center;transform:none}
+#arrival .mark i{margin-bottom:31px;transform:skew(-14deg)}
+#arrival .mark:after{content:"";position:absolute;inset:0;border:2px solid currentColor;border-bottom-color:transparent;border-radius:50%}
+.stage:has(.wide){display:block}
+body:has(.wide) :is(#front,.vault,#look,#tools){display:none}
+@media(prefers-reduced-motion:no-preference){
+.vault{animation:spin 90s linear infinite}
+.growth .trace{animation:trace 2s ease both}
+#submitAuth:after{animation:sheen 5s infinite}
+#arrival{animation:show .2s both}
+#arrival .mark{animation:turn .82s cubic-bezier(.19,.72,.27,1) both}
+#arrival .mark:after{animation:spin .8s ease-out both}
+@keyframes spin{to{rotate:360deg}}
+@keyframes trace{from{stroke-dashoffset:900}}
+@keyframes show{from{opacity:0}}
+@keyframes turn{from{transform:perspective(550px) rotateY(-320deg) scale(.45)}75%{transform:perspective(550px) rotateY(12deg) scale(1.08)}to{transform:none}}
+}
+@media(max-width:1080px){[data-skin="2"] #front .bank{opacity:.5;left:2vw}}
+@media(max-width:820px){
+#top{flex-wrap:wrap;padding:16px 5vw 6px;gap:12px}
+.brand{font-size:19px}
+#look{order:3;width:100%}
+#look button{flex:1;padding:0 4px;font-size:14px;white-space:nowrap}
+.stage,[data-skin="1"] .stage{flex-direction:column;width:min(92vw,460px);gap:6px;padding:4px 0 20px}
+#front{width:min(250px,64vw)}
+#front h2,[data-skin="1"] #front h2{display:none}
+.growth b{font-size:20px;margin:0 0 6px}
+.growth small{display:none}
+[data-skin="1"] #front{width:100%;padding-top:6px}
+[data-skin="1"] #front .scene{display:none}
+[data-skin="1"] .growth{width:100%;margin:0;padding:14px 18px}
+[data-skin="1"] .growth svg{height:92px}
+[data-skin="2"] #front .bank{display:none}
+[data-skin="2"] #front .coin{width:62px;right:4vw;bottom:auto;top:128px}
+[data-skin="2"] #front .coin+.coin{width:46px;right:auto;left:5vw;top:150px}
+[data-skin="2"] #front .coin+.coin+.coin{display:none}
+[data-skin="2"] .stage{padding-top:52px}
+main:not(.wide){width:100%;padding:22px 20px;border-radius:26px}
 main h1{font-size:29px}
 }
 </style>
-<section id=front><div class=brand><div class=mark aria-hidden=true><i></i><i></i><i></i></div>Finance 360°</div><div><h2>Know what you can spend today.</h2><p>Wallets, bills, loans and business shares in one private ledger, counted in taka.</p></div></section>
-<div id=side><div id=look role=group aria-label="Appearance"></div><main></main><footer><span id=status role=status></span></footer></div>
+<div id=top><div class=brand><div class=mark aria-hidden=true><i></i><i></i><i></i></div><div>Finance <span>360°</span></div></div><div id=look role=group aria-label="Theme"></div><div id=tools></div></div>
+<svg class=vault aria-hidden=true viewBox="-500 -500 1000 1000" fill=none stroke=currentColor stroke-width=.65></svg>
+<div class=stage><section id=front><div class=growth><small>Savings, illustration</small><b>Steady growth</b><svg aria-hidden=true viewBox="0 0 500 200" preserveAspectRatio="none"><defs><linearGradient id=g x2=0 y2=1><stop stop-color=currentColor stop-opacity=.36 /><stop offset=1 stop-color=currentColor stop-opacity=0 /></linearGradient></defs><path d="M0 50H500M0 110H500M0 170H500" stroke="var(--line)" stroke-dasharray="4 5"/><path fill="url(#g)" d="M0 186 Q25 156 60 160 T133 137 T200 115 T278 99 T342 77 T417 53 T498 12V200H0Z"/><path class=trace d="M0 186 Q25 156 60 160 T133 137 T200 115 T278 99 T342 77 T417 53 T498 12" fill=none stroke=currentColor stroke-width=5 stroke-linecap=round /></svg></div><h2>Your money. <em>Your control.</em></h2></section><main></main></div><footer><span id=status role=status></span></footer>
+<div id=arrival role=status hidden><div class=mark aria-hidden=true><i></i><i></i><i></i></div>Signed in</div>
 <script>const $=s=>document.querySelector(s),main=$('main'),bn=false,t=(a,b)=>a,esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),today=new Date(Date.now()+21600000).toISOString().slice(0,10),monthName=m=>new Date(m+'-01T12:00:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}),sum=(a,f)=>a.reduce((s,x)=>s+f(x),0),money=v=>'৳'+v.toLocaleString('en-IN',{maximumFractionDigits:2}),flowName=i=>i===12?'Capital deposit':'Withdrawal'
 
 /*SKIN*/
-document.querySelector('#front').insertAdjacentHTML('afterbegin',rosette(10))
+$('#front').insertAdjacentHTML('afterbegin',bankScene(3))
+$('.vault').innerHTML=Array.from({length:120},(_,i)=>'<ellipse rx="456" ry="235" opacity=".48" transform="rotate('+i*1.5+')"/>').join('')
+const glyph=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
 function paintLook(){
  let mode=document.documentElement.dataset.mode,next=mode==='dark'?'light':'dark'
- $('#look').innerHTML=['#5a3fa8','#0a6a54','#a8741c'].map((c,i)=>'<button aria-label="'+skinNames[i]+' theme" aria-pressed="'+(currentSkin()===i)+'" data-skin-pick="'+i+'"><i style="background:'+c+'"></i></button>').join('')+'<button aria-label="Use '+next+' mode" data-mode-pick="'+next+'"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(mode==='dark'?'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19':'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10z')+'"/></svg></button>'
+ $('#look').innerHTML=skinNames.map((name,i)=>'<button aria-pressed="'+(currentSkin()===i)+'" data-skin-pick="'+i+'">'+name+'</button>').join('')
+ $('#tools').innerHTML='<button aria-label="Use '+next+' mode" title="Use '+next+' mode" data-mode-pick="'+next+'">'+glyph(mode==='dark'?'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19':'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10z')+'</button>'+(calm?'':'<button aria-label="Replay animation" title="Replay animation" data-replay>'+glyph('M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7')+'</button>')
 }
-$('#look').onclick=e=>{
+function playScene(){
+ if(calm||!main.animate)return
+ let easing='cubic-bezier(.18,.72,.19,1)'
+ main.animate([{opacity:0,transform:'perspective(1100px) rotateY('+[30,-30,55][currentSkin()]+'deg) translateY(20px) scale(.94)'},{opacity:1,transform:'none'}],{duration:700,easing})
+ $('#front').animate([{opacity:0,transform:'translateY(25px) rotate(-6deg)'},{opacity:1,transform:'none'}],{duration:850,easing})
+ for(let el of document.querySelectorAll('.bank,.coin,.vault,.trace'))for(let a of el.getAnimations())a.currentTime=0
+}
+$('#top').onclick=e=>{
  let b=e.target.closest('button');if(!b)return
- try{if(b.dataset.skinPick)localStorage.hfLoginTheme=b.dataset.skinPick;else localStorage.hfMode=b.dataset.modePick}catch{}
- applySkin();paintLook()
+ try{if(b.dataset.skinPick){localStorage.hfLoginTheme=b.dataset.skinPick;localStorage.removeItem('hfMode')}else if(b.dataset.modePick)localStorage.hfMode=b.dataset.modePick}catch{}
+ applySkin();paintLook();if(!b.dataset.modePick)playScene()
 }
-paintLook()
-const enterDashboard=target=>location.replace(target)
+paintLook();playScene()
+function enterDashboard(target){
+ if(target==='/'||calm)return location.replace(target)
+ if(!$('#arrival').hidden)return
+ setTimeout(()=>location.replace(target),850)
+ $('#arrival').hidden=false;main.inert=true
+}
 
 let token=location.hash.slice(1),month=today.slice(0,7),index=0,active=false
 if(token)history.replaceState(null,'',location.pathname)
