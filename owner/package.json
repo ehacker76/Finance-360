@@ -1,0 +1,12 @@
+{
+  "name": "hasib-finance-360-owner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "bash scripts/build.sh && node scripts/validate-artifact.mjs && node scripts/test-pages.mjs index.html && node scripts/test-access.mjs"
+  },
+  "version": "1.0.0"
+}

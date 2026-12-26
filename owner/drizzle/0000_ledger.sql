@@ -1,0 +1,1 @@
+CREATE TABLE ledgers (owner TEXT PRIMARY KEY, revision INTEGER NOT NULL, data TEXT NOT NULL);

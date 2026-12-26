@@ -1,0 +1,794 @@
+<!doctype html><html><head><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Finance 360°</title><link rel=manifest href="/manifest.webmanifest"><link rel=icon href="/icon.svg"><style>
+*{box-sizing:border-box}body{--bg:#f5f7fa;--card:white;--line:#e5eaf0;--ink:#14253b;--mut:#64748a;--g:#008567;--r:#d94d43;margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}body.dark{--bg:#0a1725;--card:#142638;--ink:#f3f7fc;--mut:#afbdcc;--line:#2b3c4e;--g:#50dfba;--r:#ff9489}button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;font-weight:550;padding:0;display:inline-flex;justify-content:center;gap:8px;align-items:center;border-radius:9px}button:hover{opacity:.78}svg{vertical-align:middle;flex-shrink:0}aside{background:#102337;color:white;position:fixed;inset:0 auto 0 0;width:234px;display:flex;flex-direction:column;overflow:auto;padding:25px 16px 15px;z-index:5}.brand{display:flex;align-items:center;gap:11px;margin:0 7px 28px;white-space:nowrap;font-size:16px;letter-spacing:-.55px;font-weight:700}.brand b{color:#46ddaf}.logo{display:flex;gap:4px;align-items:end;transform:skew(-12deg);height:30px}.logo i{width:6px;background:#48dfb3;border-radius:2px;height:14px}.logo i+i{height:22px}.logo i+i+i{height:30px}aside button{width:100%;justify-content:start;text-align:left;padding:10px 13px;gap:13px;color:#bccbd9;margin:1px 0;font-weight:500}[hidden]{display:none!important}aside button:hover{background:#ffffff12;opacity:1}.active{background:#164447;color:#5ae7bf;font-weight:650}.section{color:#899eb3;font-size:12px;letter-spacing:1.4px;margin:18px 13px 8px;font-weight:600}.profile{border-top:1px solid #ffffff20;padding:17px 6px 0;margin-top:15px;color:white}.profile small{color:#adbdcf}.avatar{border-radius:50%;background:#cef7eb;color:#096956;width:37px;height:37px;display:grid;place-items:center;font-weight:700;flex-shrink:0}
+main{margin-left:234px}header,.row,.between,.actions{display:flex;align-items:center;gap:10px}header,.between{justify-content:space-between}header{background:var(--card);padding:0 3%;height:69px;border-bottom:1px solid var(--line)}header b{font-size:17px}.actions{gap:12px}.icon{padding:8px;position:relative}.dot{position:absolute;right:7px;top:6px;background:#f47a60;border:2px solid var(--card);height:10px;width:10px;border-radius:50%}article{padding:26px 3% 50px;max-width:1680px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.85px;line-height:1.3}h2{font-size:18px;letter-spacing:-.35px}p,small,.mut{color:var(--mut)}small{font-size:13px;display:block}p{margin-top:5px}.primary,.outline,input,select,.pill{padding:10px 15px;border-radius:9px;border:1px solid var(--line);background:var(--card);min-height:42px}.primary{background:#00876c;color:white;border-color:transparent}.pill{padding:5px 10px;min-height:0;font-size:13px}.demo{background:#fff2d7;color:#916114;border:none}.cards,.grid,.pair{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1.64fr) minmax(340px,1fr)}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.box{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:21px;box-shadow:0 2px 4px #162c4604;min-width:0;overflow:hidden}.stat{position:relative;padding:19px}.stat strong{display:block;font-size:clamp(22px,2vw,34px);letter-spacing:-.8px;margin:12px 0 6px;overflow-wrap:anywhere}.stat .row{font-weight:550;color:var(--mut)}.stat:first-child{background:linear-gradient(110deg,#006c60,#00947c);color:white;border:none}.stat:first-child .row,.stat:first-child small{color:#e3fff7}.waves{position:absolute;right:0;bottom:0;pointer-events:none}.badge{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;flex-shrink:0}.pos{color:var(--g)}.neg{color:var(--r)}.blue{color:#5778e8}.legend{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.chart{width:100%;display:block;margin-top:13px;overflow:visible;height:220px}.graph{position:relative}.tip{position:absolute;background:#112338;color:white;padding:8px;border-radius:7px;pointer-events:none;top:18%;font-size:13px}.donut{width:154px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:auto;flex-shrink:0}.hole{width:74%;height:74%;background:var(--card);border-radius:50%;display:grid;place-content:center;text-align:center;font-size:18px}.breakdown{display:flex;align-items:center;gap:6%;min-height:242px}.wide{flex:1;min-width:0}.entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;justify-content:start;border-radius:0;border-bottom:1px solid var(--line);padding:14px 0;font-weight:500;overflow-wrap:anywhere}.entry:last-child{border:none}.entry b{font-weight:600}.end{text-align:right}.bar{height:7px;border-radius:6px;background:var(--line);margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}.wrap{flex-wrap:wrap}.top{margin-bottom:18px}.space{margin-top:18px}.mobile{display:none}.empty{padding:34px 0;text-align:center;color:var(--mut)}dialog{background:var(--card);color:var(--ink);border:0;border-radius:18px;width:min(540px,95vw);padding:24px;max-height:90dvh}dialog::backdrop{background:#07162988}input,select{width:100%;min-width:0;padding:10px}select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#8291a4 50%),linear-gradient(135deg,#8291a4 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}.auto{width:auto}label{display:block;min-width:0}label input,label select{margin-top:6px}form .pair{gap:13px;margin:14px 0}.full{grid-column:1/-1}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.chosen{background:#dcf7ef;color:#006c56}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102337;color:white;padding:13px 20px;border-radius:10px;z-index:10}#toast:empty{display:none}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.calendar button{background:var(--bg);padding:8px;display:block;min-height:76px;overflow-wrap:anywhere}.calendar small{font-size:12px}a{color:var(--g)}
+@media(max-width:1300px){aside{width:208px;padding-inline:10px}.brand{font-size:15px;gap:8px}main{margin-left:208px}.grid{grid-template-columns:minmax(0,1.45fr) minmax(316px,1fr)}.box{padding:16px}.cards,.grid{gap:13px}.donut{width:126px}.hole{font-size:16px}.stat{padding:14px}}
+@media(max-width:1100px){aside{display:none}aside.open{display:flex;width:235px;box-shadow:0 0 0 100vw #0006}main{margin:0}.mobile{display:inline-flex}.cards{grid-template-columns:1fr 1fr}.stat strong{font-size:25px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.heading .actions{justify-content:space-between;width:100%}.hide{display:none}.breakdown{min-height:196px}.chart{height:190px}article{padding:20px 14px}.actions{gap:6px}h1{font-size:23px}.stat .row{gap:6px;font-size:13px}.stat strong{font-size:21px}.stat .badge{width:28px;height:28px}.stat small{font-size:12px}.cards{gap:10px;margin-top:15px}.stat{padding:12px}.entry{gap:8px}.calendar button{padding:2px;font-size:12px}.pair:not(form .pair){grid-template-columns:1fr}header{height:60px}.outline,.primary{padding:9px 11px}.brand{margin-bottom:8px}.box h2{font-size:16px}.wide{overflow-wrap:anywhere}}@media(max-width:420px){.donut{width:115px}.breakdown{gap:12px}.stat strong{font-size:19px}.pill{font-size:12px}header b{font-size:14px}header .avatar{display:none}header .demo{max-width:102px;line-height:1.25}.badge{width:31px;height:31px}.icon{padding:5px}.stat .row{flex-wrap:wrap}}@media print{aside,header,dialog,.actions,.tabs,.primary,.outline,#toast{display:none!important}main{margin:0}.box{break-inside:avoid}*{print-color-adjust:exact}}
+.dock{display:none}.firm{padding:11px 14px;display:flex;text-align:left;gap:10px;max-width:100%;overflow-wrap:anywhere}.expenseOn{background:#ffe5de;color:#b13e26;border-color:#f6b5a7}#qform input[name=amount]{font-size:24px;font-weight:650}.businessActions button{font-size:14px}
+@media(max-width:800px){.dock{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:7px 0 calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -5px 20px #1234510a;z-index:4}.dock button{flex-direction:column;gap:3px;font-size:12px;min-height:49px}.dock .quick{background:#00876c;border:5px solid var(--card);height:64px;width:64px;justify-self:center;border-radius:50%;margin-top:-29px;color:white;box-shadow:0 4px 12px #00746138}article{padding-bottom:120px}#toast{bottom:94px}.firm{flex:1 0 42%;padding:9px}.businessActions{display:grid;grid-template-columns:1fr 1fr}dialog{padding:18px}input,select{font-size:16px}#qform .pair{margin:12px 0;gap:9px}.heading .actions{flex-wrap:wrap}.heading .actions button{font-size:13px}.businessActions button{padding:9px 4px}.entry .end{overflow-wrap:anywhere}}@media print{.dock{display:none}}.stakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:15px;margin-top:18px}.stake{padding:16px;border:1px solid var(--line);border-radius:14px;min-width:0}.stake .entry{padding:10px 0}.stake .pill{min-height:36px}.stake h2{overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.notice{padding:12px;border-left:4px solid #ffab44;background:var(--bg)}#splitForm input{min-width:0}#splitForm .row button{margin-top:24px}.stake details button{flex-wrap:wrap}@media(max-width:500px){.stake{padding:12px}.stake .entry{font-size:13px}.stake .entry b{max-width:50%}}.portal aside{display:none}.portal main{margin:0}#modal h3,.portal h2,.portal p{overflow-wrap:anywhere}.portal label{display:block}.portal .row label{flex:1;min-width:155px}.stake .tabs{gap:6px}.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}#portrait .avatar{display:grid;width:80px;height:80px;font-size:25px}.upload{position:relative;display:inline-flex;cursor:pointer;align-items:center}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}.upload:focus-within{outline:2px solid var(--g)}#clearPic[hidden]{display:none}.loanGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}.loanGrid strong{display:block;font-size:20px;margin-top:6px}.loanItem{border:1px solid var(--line);padding:16px;border-radius:16px;overflow-wrap:anywhere;margin:10px 0}.loanGrid>div{min-width:0;overflow-wrap:anywhere}.loanGrid .entry{flex-wrap:wrap}@media(min-width:850px){.loanGrid:has(>div:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:600px){.loanGrid:not(:has(>div:nth-child(4))){grid-template-columns:1fr}}
+.personBook{container-type:inline-size;font-variant-numeric:tabular-nums}
+.personBook>small{display:block;margin:6px 0 16px}
+.personGroup{border-top:1px solid var(--line);padding:18px 0;font-variant-numeric:tabular-nums}
+.personGroup:last-child{padding-bottom:0}
+.personTop,.personActions{display:flex;gap:8px;align-items:center}
+.personTop{justify-content:space-between;margin-bottom:12px}
+.personName{color:var(--g);font-size:16px;font-weight:700;text-align:left;overflow-wrap:anywhere;min-width:0}
+.personName:hover{text-decoration:underline}
+.personActions{flex-shrink:0}
+.loanAction.newDebt{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.loanAction.newDebt:hover{border-color:var(--g);color:var(--g)}
+@container (max-width:620px){
+ .personTop{flex-direction:column;align-items:stretch}
+ .personTop .personName{justify-content:flex-start}
+ .personActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.loanAction{padding:9px 16px;min-height:40px;font-size:14px;font-weight:650}
+.loanAction.pay{color:var(--r);background:color-mix(in srgb,var(--r) 10%,var(--card))}
+.loanAction.receive{background:var(--g);color:white}
+.loanAction:disabled{background:var(--bg);color:var(--mut);opacity:.65;cursor:not-allowed}
+.loanFigures{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:16px;padding:12px 14px;overflow-wrap:anywhere;border-radius:10px}
+.loanFigures:nth-child(even){background:var(--bg)}
+.loanFigures small{display:block;margin:0 0 5px}
+.loanFigures>div:last-child{text-align:right}
+.loanFigures .bar{margin:5px 0 0;height:5px}
+.personNet{text-align:right;font-size:14px;padding:8px 14px 0}
+details[id^=loanPerson]{scroll-margin-top:85px}
+@container (max-width:520px){
+ .loanFigures{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 10px}
+ .loanFigures>div:nth-child(even){text-align:right}
+ .loanAction{padding:9px 12px}
+ .personTop{flex-wrap:wrap}
+}
+
+:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+input:focus,select:focus{outline:2px solid var(--g);outline-offset:1px}
+body.dark .loanAction.receive{color:#092531}
+body.dark .primary{background:#006f5b;color:#fff}
+.accountTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.accountTools button{min-height:42px;padding:9px 14px}
+.accountTools .pos{padding:9px 0}
+.seedChoices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seedChoices .seedLabel{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.seedLabel input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--g)}
+.seedChoices input:disabled{opacity:.5}
+dialog{max-height:90dvh;overscroll-behavior:contain}
+button:disabled{cursor:not-allowed}
+@media(max-width:540px){dialog input,dialog select{font-size:16px}.accountTools button{flex:1 1 125px}.seedChoices{gap:10px}.seedLabel{font-size:14px}}
+
+@media screen{
+body{background:radial-gradient(ellipse at 25% 0%,#13c6a41c,transparent 53%),radial-gradient(ellipse at 100% 28%,#7796ff20,transparent 52%),var(--bg);background-attachment:fixed}
+body.dark{background:radial-gradient(ellipse at top,#0e494e,transparent 75%),var(--bg);background-attachment:fixed}
+.box,header,.dock,dialog{background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(19px) saturate(132%);box-shadow:inset 0 1px #ffffff38,0 9px 32px #1235540a}
+header,.dock,dialog{background:color-mix(in srgb,var(--card) 91%,transparent)}
+dialog::backdrop{background:#071e365e;backdrop-filter:blur(5px)}
+.stat:first-child{background:radial-gradient(circle at 95% 0%,#28ddbf73,transparent 55%),linear-gradient(125deg,#06483f,#00836f);box-shadow:0 10px 28px #00735d24}
+button:focus-visible{outline:3px solid #369aff;outline-offset:2px}
+.noticeCount{position:absolute;top:-3px;right:-4px;padding:0 4px;min-width:19px;border-radius:18px;font:bold 11px/19px system-ui;background:#cf183d;color:white;box-shadow:0 0 0 2px var(--card)}
+.noticeRow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:15px 8px}
+.noticeRow span{flex:1 1 170px;overflow-wrap:anywhere}
+.fresh span:before{content:'';display:inline-block;width:8px;height:8px;background:#e12243;border-radius:50%;margin-right:8px}
+.fresh{background:#f43f5e0a}
+}
+@media screen{
+body[data-skin]{--bg:#0d0b20;--card:#201c37;--ink:#f7f6ff;--mut:#c1bcd5;--line:#ddd6ff26;--g:#c3b2ff;--r:#ff9c97;--deep:#191331;--tint:#8555f142;--sky:#695aaf33;--hero:linear-gradient(117deg,#5234a1,#7555ce);--rail:#110f26;--railink:#c4aeff;color:var(--ink);color-scheme:dark;background:radial-gradient(ellipse at 22% 0,var(--tint),transparent 52%),radial-gradient(ellipse at 98% 76%,var(--sky),transparent 55%),var(--bg);background-attachment:fixed}
+body[data-skin="1"]{--bg:#eef8f5;--card:#fff;--ink:#102f2b;--mut:#4e6965;--line:#0a665d24;--g:#006a56;--r:#ba3933;--deep:#fff;--tint:#66e2be45;--sky:#6dcad333;--hero:linear-gradient(115deg,#014e45,#00846d);--rail:#092d2c;--railink:#75ebca;color-scheme:light}
+body[data-skin="2"]{--bg:#11110f;--card:#25231f;--ink:#fff8e8;--mut:#d2c7b3;--line:#e6c49332;--g:#efce8a;--r:#ffaba1;--deep:#241907;--tint:#a5702d46;--sky:#79563233;--hero:linear-gradient(118deg,#483217,#926125);--rail:#181511;--railink:#efce8a}
+[data-skin] :is(.box,dialog,.dock,header),[data-skin] .tabs button:not(.pill){background:color-mix(in srgb,var(--card) 79%,transparent);border-color:var(--line);box-shadow:inset 0 1px #ffffff12,0 12px 36px #05041a0e;backdrop-filter:blur(20px) saturate(128%)}
+[data-skin] :is(header,.dock,dialog){background:color-mix(in srgb,var(--card) 94%,transparent)}
+[data-skin] aside{background:linear-gradient(165deg,#ffffff08,transparent 65%),var(--rail);border-right:1px solid #ffffff17}
+[data-skin] :is(aside .active,aside .brand b,header span,header a){color:var(--railink)}
+[data-skin] aside .active{background:color-mix(in srgb,var(--railink) 14%,transparent);box-shadow:inset 3px 0 var(--railink)}
+[data-skin] .logo i{background:var(--railink)}
+[data-skin] :is(.primary,.dock .quick,.loanAction.receive,.tabs .active){background:var(--g);color:var(--deep);border-color:transparent}
+[data-skin] .dock .quick{box-shadow:0 6px 20px var(--tint);border:4px solid var(--card)}
+[data-skin] .chosen,[data-skin] .avatar{background:color-mix(in srgb,var(--g) 16%,var(--card));color:var(--g)}
+body[data-skin] .cards .box.stat:first-child{background:radial-gradient(ellipse at top right,#ffffff24,transparent 60%),var(--hero);box-shadow:0 12px 35px var(--tint),inset 0 1px #ffffff4a}
+[data-skin] .stat:first-child :is(.row,small){color:#fff}
+[data-skin] .stat:first-child .waves{opacity:.85}
+[data-skin] .stat:first-child path{stroke:white}
+[data-skin] :is(input,select,textarea){color:var(--ink);background-color:var(--card);border-color:var(--line)}
+[data-skin] option{background:var(--card);color:var(--ink)}
+[data-skin] :focus-visible{outline:2px solid var(--g);outline-offset:2px}
+[data-skin] aside :focus-visible{outline-color:var(--railink)}
+[data-skin] .blue{color:var(--g)}
+[data-skin] .heading p{margin:3px 0 0}
+.themePick{display:flex;align-items:center;gap:12px;padding:15px;width:100%;margin:10px 0;border:1px solid var(--line);border-radius:14px}
+.themePick[aria-pressed=true]{border-color:var(--g);color:var(--g)}
+.swatch{display:inline-block;width:19px;height:19px;border-radius:50%;background:linear-gradient(125deg,#b7a2ff 35%,#69dcb7 36% 65%,#efce90 66%);box-shadow:0 0 0 2px var(--line)}
+[data-skin] .themePick i{width:32px;height:32px;border-radius:10px}
+[data-skin] .grid:has(>section:only-child){grid-template-columns:minmax(0,1fr)}
+[data-skin] .box>summary{cursor:pointer;font-weight:600;list-style-position:inside}
+[data-skin] .box>summary b{float:right;color:var(--g)}
+[data-skin] .box>summary:after{content:"";display:block;clear:both}
+[data-skin] header .miniBrand{font-weight:750;letter-spacing:-.6px}
+[data-skin] header .miniBrand span{color:var(--g)}
+[data-skin] .themeLabel{display:none}
+@media(min-width:1101px){header .miniBrand{display:none} [data-skin] .themeLabel{display:inline;font-size:13px;color:var(--mut)}[data-skin] header{height:58px}}
+@media(max-width:800px){.heading .actions .quickDuplicate{display:none}header .actions{gap:6px}header .miniBrand{font-size:15px}header .row{gap:6px}.heading h1{font-size:24px}.heading p{font-size:14px}.stat strong{font-size:clamp(18px,5.3vw,25px)}}
+@media(max-width:510px){header:has(.demo) .miniBrand{display:none}}
+@media(prefers-reduced-motion:no-preference){
+button,.stat{transition:transform .2s ease,background-color .2s,box-shadow .2s}
+button:active:not(:disabled){transform:scale(.97)}
+@media(hover:hover){button:hover:not(:disabled){transform:translateY(-1px)}.stat:hover{transform:translateY(-3px)}}
+dialog[open]{animation:glassPop .28s cubic-bezier(.18,.78,.25,1)}
+article,main.wide,.tabs{animation:rise .34s ease-out}
+.cards .stat{animation:rise .42s backwards}.stat:nth-child(2){animation-delay:45ms}.stat:nth-child(3){animation-delay:90ms}.stat:nth-child(4){animation-delay:135ms}
+.chart path[stroke-width="3"]{stroke-dasharray:1600;animation:plot 1.35s ease-out}
+.bar i,.bars i{transform-origin:left;animation:grow .58s ease-out}
+@keyframes rise{from{opacity:0;translate:0 10px}}
+@keyframes grow{from{scale:0 1}}
+@keyframes plot{from{stroke-dashoffset:1600}}
+@keyframes glassPop{from{opacity:0;transform:perspective(1200px) rotateX(-9deg) translateY(14px) scale(.97)}}
+}
+}
+@media screen{header .hello{font-weight:600;color:var(--mut)}@media(max-width:1100px){header .hello{display:none}}}</style></head><body><aside></aside><main><article>Finance 360° · Loading…</article></main><dialog id="modal"></dialog><div id=toast role=status></div><script>
+
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),sum=(a,f=x=>x.amount)=>a.reduce((n,x)=>n+(+f(x)||0),0),money=n=>(n<0?'−':'')+'৳'+Math.abs(n).toLocaleString('en-IN',{maximumFractionDigits:2}),uid=()=>crypto.randomUUID(),today=new Date(Date.now()+21600000).toISOString().slice(0,10),current=today.slice(0,7),shift=(m,i)=>new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+i,1)).toISOString().slice(0,7),date=(d,opt={month:'short',day:'numeric'})=>new Date(d+'T12:00:00').toLocaleDateString(bn?'bn-BD':'en-GB',opt),monthName=m=>date(m+'-01',{month:'long',year:'numeric'}),icons=[
+'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'M3 7h17l-4-4M21 17H4l4 4',
+'M20 8V6H5a2 2 0 0 1 0-4h14M3 4v15q0 2 2 2h15V8H5M21 12h-6v5h6z',
+'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 3 0 7M17 14q5 1 5 7',
+'M10 3a9 9 0 1 0 11 11H10z M14 2v8h8a9 9 0 0 0-8-8z',
+'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 12h.1',
+'M4 6h16l1 15H3zM8 9V6a4 4 0 0 1 8 0v3',
+'M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M8 15h2M14 15h2',
+'M2 7h20v14H2zM8 7V3h8v4M2 12q10 4 20 0M12 12v4',
+'M4 20V10M12 20V4M20 20V8',
+'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v6l3 2',
+'M9 4l1-2h4l1 2 3 2 2 .1 2 4-2 2v2l1 2-2 3h-3l-2 3h-4l-2-3H5l-2-3 1-3v-2L2 9l2-4 3 .5zM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+'M12 5v14M5 12h14','M6 18h12l2-1-2-4V9a6 6 0 1 0-12 0v4l-2 4zM10 21h4M12 2v1',
+'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10z','M3 6h18M3 12h18M3 18h18','M6 6l12 12M6 18L18 6','M18 6L6 18M6 7v11h11','M6 18L18 6M7 6h11v11','M5 11Q6 6 13 6l5-3v5l3 3h2v5h-3l-2 5h-3v-2H9v2H6l-1-5Q1 16 2 12M10 9h3M17 12h.1',
+'M4 3v6q3 5 6 0V3M7 3v18M18 21V3q-5 4-4 11h4',
+'M3 15l2-8h14l2 8v5h-3v-2H6v2H3zM4 13h16M7 15h1M16 15h1',
+'M3 10l9-7 9 7v11h-7v-7h-4v7H3z',
+'M3 4h18v13H3zM1 20h22','M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h6',
+'M6 9l6 6 6-6','M3 12q9-14 18 0-9 14-18 0M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0','M3 12l6 6L21 6'
+],ic=(i,z=19)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[i]}"/></svg>`,colors=['#00aa89','#577fee','#ffac48','#956fea','#ed7694','#24accc'],badge=(i,c=colors[0])=>`<span class=badge style="background:${c}1c;color:${c}">${ic(i)}</span>`,btn=(label,fn,cl='outline')=>`<button class="${cl}" onclick="${fn}">${label}</button>`,box=s=>`<section class=box>${s}</section>`,row=(a,b)=>`<div class=between>${a}${b}</div>`,empty=()=>`<div class=empty>${t('No entries yet','এখনও কোনো তথ্য নেই')}</div>`,head=(a,b='')=>row(`<h2>${a}</h2>`,b),t=(a,b)=>bn?b:a
+let bn=localStorage.financeLanguage==='bn',page=0,m=current,revision=0,d,busy=false,range=6,hidden=false,tab=0,person='',day='',timer,ready=false
+let pages='Dashboard|Transactions|Wallets|People & loans|Budgets|Savings goals|Wishlist|Calendar & bills|Business|Reports|Activity & trash|Settings'.split('|'),bang='ড্যাশবোর্ড|লেনদেন|ওয়ালেট|মানুষ ও ধার|বাজেট|সঞ্চয়ের লক্ষ্য|কেনাকাটার তালিকা|ক্যালেন্ডার ও বিল|ব্যবসা|রিপোর্ট|ইতিহাস ও ট্র্যাশ|সেটিংস'.split('|'),title=i=>(bn?bang:pages)[i]
+const types=['Income','Expense','Transfer','Lent','Borrowed','Received back','Repaid','Shared expense','Adjustment +','Adjustment −','Invest','Withdraw investment'],kind=i=>bn?['আয়','খরচ','ট্রান্সফার','ধার দিলাম','ধার নিলাম','ফেরত পেলাম','ফেরত দিলাম','ভাগাভাগি খরচ','সংশোধন +','সংশোধন −','বিনিয়োগ','বিনিয়োগ ফেরত'][i]:types[i],baseCats=['Food','Transport','Shopping','Housing','Education','Friends','Family','Travel','Bills','Health','Gifts','Other'],fresh=()=>({name:'',wallets:[],tx:[],goals:[],bills:[],budgets:[],wish:[],log:[],trash:[],expected:0}),sample=()=>{
+let a=fresh();a.name="Alex";a.demo=true;a.expected=85000;a.wallets=['Cash','bKash','Nagad','BRAC Bank'].map((name,i)=>({id:uid(),name,amount:[18500,15500,7500,46000][i]}))
+function add(month,day,k,amount,cat,name,w=3,other={}){a.tx.unshift({id:uid(),date:month+'-'+String(day).padStart(2,'0'),k,amount,cat,name,w:a.wallets[w].id,...other})}
+;[38000,51000,43500,63500,54500,72000,62000,85000,71000,96000,81500,98500].forEach((v,i)=>{
+let h=shift(m,i-11),dd=n=>Math.min(n,h===current?+today.slice(-2):28)
+add(h,1,0,v-18500,'Salary','Monthly salary')
+add(h,dd(2),1,i===11?11500:12500,'Housing','House rent')
+add(h,dd(6),1,i===11?5700:6000+i%4*4500,'Shopping','Shopping',1)
+add(h,dd(8),1,i===11?4200:4400,'Education','Course fee',3)
+add(h,dd(10),1,i===11?2500:3200,'Bills','Internet bill',2)
+add(h,dd(15),1,i===11?8100:5600+i%3*6200,'Food','Groceries',0)
+add(h,dd(18),1,4900,'Transport','Bike fuel',0)
+add(h,dd(21),0,18500,'Freelance','Web design',3,{project:h===m?'Web studio':''})
+add(h,dd(23),1,1250,'Food','Dinner with friends',1,{who:'Asif'})
+})
+for(let h of new Set(a.tx.filter(x=>!x.date.startsWith(m)).map(x=>x.date.slice(0,7)))){let ar=a.tx.filter(x=>x.date.startsWith(h));ar.forEach(x=>x.w=a.wallets[3].id);let diff=sum(ar,net);if(diff)add(h,28,diff>0?10:11,Math.abs(diff),"Capital","Investment fund")}a.wallets[0].amount+=5000;a.wallets[3].amount-=5000
+add(m, '01',3,6000,'Loan','Loan to Rahim',0,{who:'Rahim'});add(m, '01',4,3500,'Loan','From Karim',2,{who:'Karim'})
+a.wallets.push({id:uid(),name:'🏢 Web studio',firm:'Web studio',amount:0},{id:uid(),name:'🏢 Online shop',firm:'Online shop',amount:0})
+for(let x of a.tx)if(x.project==='Web studio'&&x.date.startsWith(m))x.w=a.wallets[4].id
+add(m,1,2,12000,'Capital','Capital deposit',3,{to:a.wallets[5].id,flow:12,project:'Online shop'})
+add(m,1,10,4500,'Investment','Store equipment',5,{project:'Online shop'})
+add(m,1,2,3500,'Capital','Owner draw',4,{to:a.wallets[0].id,flow:13,project:'Web studio'})
+let me=uid(),other=uid(),shop=uid()
+a.wallets[4].partners=[{id:me,name:'Alex'},{id:other,name:'Asif'}]
+a.wallets[4].splits=[{from:'0001-01',rates:{[me]:6000,[other]:4000}}]
+a.wallets[5].partners=[{id:shop,name:'Alex'}]
+a.wallets[5].splits=[{from:'0001-01',rates:{[shop]:10000}}]
+a.tx.find(x=>x.flow===13).partner=me;a.tx.find(x=>x.flow===12).partner=shop
+add(m,1,8,10000,'Capital','Capital deposit',4,{flow:12,project:'Web studio',partner:other})
+add(m,1,2,15000,'Capital','Capital deposit',3,{flow:12,project:'Web studio',partner:me,to:a.wallets[4].id})
+a.goals=['New laptop','Thailand trip','Emergency fund'].map((name,i)=>({name,id:uid(),amount:[80000,60000,50000][i],saved:[48000,15000,17500][i],date:shift(m,4+i)+'-20'}))
+a.budgets=baseCats.slice(0,5).map((name,i)=>({name,amount:[10000,6000,8000,12000,5000][i],id:uid()}))
+a.bills=[{name:'Internet bill',id:uid(),amount:2500,date:shift(m,1)+'-05',repeat:'Monthly',who:'ISP'}]
+a.wish=[{name:'Bike helmet',id:uid(),amount:8000,date:shift(m,2)+'-10',priority:'High',status:'Pending'}];return a}
+const delta=x=>[0,4,5,8,11].includes(x.k)?x.amount:-x.amount,cost=x=>x.k===1?x.amount:x.k===7?x.amount-x.share:0,net=x=>x.k===2?0:delta(x),inc=x=>x.k===0?x.amount:0,recv=x=>x.k===3?x.amount:x.k===7?x.share:x.k===5?-x.amount:0,owe=x=>x.k===4?x.amount:x.k===6?-x.amount:0,period=h=>d.tx.filter(x=>x.date.startsWith(h)),balance=(w,h)=>w.amount+sum(d.tx.filter(x=>x.date.slice(0,7)<=h),x=>x.w===w.id?delta(x):x.to===w.id&&x.k===2?x.amount:0),total=h=>sum(d.wallets,w=>balance(w,h)),group=(a,key,f)=>[...new Set(a.map(key).filter(Boolean))].map(name=>({name,amount:sum(a.filter(x=>key(x)===name),f)})).sort((a,b)=>b.amount-a.amount),sorted=a=>[...a].sort((a,b)=>b.date.localeCompare(a.date)),due=h=>d.bills.filter(x=>x.date.slice(0,7)===h||x.repeat==='Monthly'&&x.date.slice(0,7)<=h).map(x=>({...x,date:h+'-'+String(Math.min(+x.date.slice(-2),new Date(+h.slice(0,4),+h.slice(5),0).getDate())).padStart(2,0),paid:d.tx.some(y=>y.bill===x.id&&y.forMonth===h)})),bar=(v,c)=>`<div class=bar><i style="width:${Math.max(0,Math.min(100,v))}%;background:${c}"></i></div>`
+function notify(s){$('#toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3600)}
+function go(i){page=i;tab=0;person=day='';modal.close();render();scrollTo(0,0)}
+function pop(name,content){modal.innerHTML=head(name,btn(ic(16),'modal.close()','icon'))+content;modal.showModal();modal.querySelector("button")?.setAttribute("aria-label",t("Close","বন্ধ করো"))}
+let inboxKey,noticeIds,seenNotices
+function noticeHash(s){
+ let h=2166136261,k=5381
+ for(let c of s){h=Math.imul(h^c.codePointAt(0),16777619);k=Math.imul(k,33)^c.codePointAt(0)}
+ return (h>>>0).toString(36)+'-'+(k>>>0).toString(36)
+}
+function bellButton(){
+ inboxKey='hf.notice.'+noticeHash(JSON.stringify(typeof account==='undefined'?'owner':account))+'.'+m
+ let counts=new Map()
+ noticeIds=window.alerts.map(s=>{let n=counts.get(s)||0;counts.set(s,n+1);return noticeHash(s+'|'+n)})
+ try{seenNotices=new Set(JSON.parse(localStorage[inboxKey]||'[]'))}catch{seenNotices=new Set()}
+ let n=noticeIds.filter(id=>!seenNotices.has(id)).length
+ return '<button class="icon" onclick="showInbox()" aria-label="'+t('Notifications','বিজ্ঞপ্তি')+' ('+n+')">'+ic(13)+(n?'<span class="noticeCount">'+(n>99?'99+':n)+'</span>':'')+'</button>'
+}
+function changeRead(i){
+ if(i===-1)noticeIds.forEach(id=>seenNotices.add(id))
+ else {let id=noticeIds[i];if(seenNotices.has(id))seenNotices.delete(id);else seenNotices.add(id)}
+ localStorage[inboxKey]=JSON.stringify([...seenNotices].slice(-1500))
+ render();showInbox()
+}
+function showInbox(){
+ let unread=noticeIds.filter(id=>!seenNotices.has(id)).length
+ pop(t('Notifications','বিজ্ঞপ্তি'),(unread?head(unread+t(' unread',' অপঠিত'),btn(t('Mark all as read','সব পড়েছি'),'changeRead(-1)')):'')+(window.alerts.map((s,i)=>{
+ let read=seenNotices.has(noticeIds[i])
+ return '<div class="entry noticeRow '+(read?'':'fresh')+'"><span>'+s+'</span>'+btn(read?t('Mark unread','অপঠিত রাখুন'):t('Mark read','পড়েছি'),'changeRead('+i+')')+'</div>'
+ }).join('')||empty()))
+}
+function render(){
+document.documentElement.lang=bn?'bn':'en'
+let a=period(m),income=sum(a,inc),spent=sum(a,cost),bal=total(m),saved=income-spent,all=d.tx.filter(x=>x.date.slice(0,7)<=m),open=total(shift(m,-1)),reserve=sum(d.goals,x=>x.saved),pending=sum(due(m).filter(x=>!x.paid)),free=bal-reserve-pending-sum(all,owe),alerts=[...due(m).filter(x=>!x.paid).map(x=>esc(x.date+' · '+x.name)+' · '+money(x.amount)),...d.budgets.filter(b=>sum(a.filter(x=>x.cat===b.name),cost)>b.amount).map(b=>esc(b.name)+' · '+t('Over budget','বাজেট ছাড়িয়েছে'))]
+$('aside').innerHTML=`<div class=brand><span class=logo><i></i><i></i><i></i></span><span>Finance <b>360°</b></span></div>`+pages.map((p,i)=>({0:t('OVERVIEW','সারাংশ'),4:t('PLANNING','পরিকল্পনা'),8:t('INSIGHTS','বিশ্লেষণ')}[i]?`<div class=section>${({0:t('OVERVIEW','সারাংশ'),4:t('PLANNING','পরিকল্পনা'),8:t('INSIGHTS','বিশ্লেষণ')})[i]}</div>`:'')+btn(ic(i)+title(i),`go(${i})`,i===page?'active':'')).join('')+btn(ic(11)+'Super Admin',"location.href='/admin'",'')+`<div style="flex:1"></div>`+btn(`${avatar()}<span>${esc(d.name)}<small>${d.demo?t('Demo profile','নমুনা প্রোফাইল'):t('Personal','ব্যক্তিগত')}</small></span>`,'go(11)','profile')
+alerts.unshift(...reminders(loans(d.tx)).filter(e=>e.date<=today).map(e=>e.label))
+window.alerts=alerts
+let actions=[0,1,3,8].includes(page)?btn(ic(12)+t('Add transaction','লেনদেন যোগ'),`edit('tx')`,'primary quickDuplicate'):[2,4,5,6,7].includes(page)?btn(ic(12)+[,,t('Add wallet','ওয়ালেট যোগ'),,t('Set budget','বাজেট যোগ'),t('Add goal','লক্ষ্য যোগ'),t('Add item','পণ্য যোগ'),t('Add bill','বিল যোগ')][page],`edit('${[,, 'wallets',,'budgets','goals','wish','bills'][page]}')`,'primary'):''
+let daysRemaining=new Date(+m.slice(0,4),+m.slice(5),0).getDate()-(m===current?+today.slice(-2)-1:0)
+let daily=Math.floor(Math.max(0,free)/daysRemaining)
+let body=`<header><div class=row>${btn(ic(15),`event.stopPropagation();$('aside').classList.toggle('open')`,'mobile')}<b class=miniBrand>Finance <span>360°</span></b><span class=hello>${t('Welcome, ','স্বাগতম, ')+esc((d.name||'Guest').split(' ')[0])}</span></div><div class=actions>${d.demo?btn(t('Demo · Start my account','ডেমো · শুরু করো'),"setup()",'pill demo'):''}${themeButton()}${bellButton()}<div style="width:1px;background:var(--line);height:25px" class=hide></div>${btn(avatar(),'go(11)','')}</div></header><article><div class="between heading"><div><h1>${page?title(page):t('Financial overview','আর্থিক সারসংক্ষেপ')}</h1></div><div class=actions>${![10,11].includes(page)?btn(ic(7)+monthName(m)+ic(25,15),'pickMonth()'):''}${actions}</div></div>`
+let stat=(i,n,v,s,c)=>`<div class="box stat">${i===2?`<svg class=waves width="150" height="105" viewBox="0 0 150 105">${Array.from({length:21},(_,j)=>`<path d="M${j*3} 110 Q55 ${35+j*5} 100 ${48+j*2} T160 ${j*3}" stroke="#a3ffdf" stroke-opacity=".24" fill="none"/>`).join('')}</svg>`:''}<div class=row>${badge(i,c)}${n}${i===2?btn(ic(26,16),'hidden=!hidden;render()',''):''}</div><strong>${i===2&&hidden?'••••••':money(v)}</strong><small>${s}</small></div>`
+let compare=(v,f)=>{let prev=sum(period(shift(m,-1)),f),p=prev?Math.round((v-prev)*1000/prev)/10:0;return prev?`<b class="${(p>=0)===(f===inc)?'pos':'neg'}">${p>0?'+':''}${p}%</b> ${t('vs last month','গত মাসের তুলনায়')}`:t('This month','এই মাসে')}
+let stats=`<div class=cards>${stat(2,t('Total balance','মোট ব্যালেন্স'),bal,d.wallets.length+t(' active wallets','টি ওয়ালেট'),'#ffffff')}${stat(17,t('Income','আয়'),income,compare(income,inc),'#00a780')}${stat(18,t('Expenses','খরচ'),spent,compare(spent,cost),'#f26d5e')}${stat(19,t('Net savings','নিট সঞ্চয়'),saved,(income?Math.round(saved*1000/income)/10+'% '+t('of income','আয়ের'):t('Income less costs','আয় থেকে খরচ বাদ')),'#8562dc')}</div>`
+let more=i=>btn(t('View all','সব দেখো'),`go(${i})`,'pos')
+if(!page||page===9)body+=stats+((page===9||sum(all,owe)||sum(all,recv))?loanStrip(all,a,bal):'')
+if(page===9||(!page&&(spent||income)))body+=`<div class=grid>`+box(head(t('Cash flow','আয় ও খরচ'),`<select class="auto pill" onchange="range=+this.value;render()">${[3,6,12].map(n=>`<option value=${n} ${n===range?'selected':''}>${t('Last ','গত ')+n+t(' months',' মাস')}</option>`).join('')}</select>`)+`<p><span class=legend style="background:#00ac89"></span>${kind(0)} &nbsp; <span class=legend style="background:#ff806e"></span>${kind(1)}</p>`+chart())+(spent?box(head(t('Spending breakdown','খরচের খাত'),btn(ic(4),'go(4)','mut'))+donut(a,spent)):'')+`</div>`
+if(!page)body+=`<div class=grid>`+box(head(t('Recent transactions','সাম্প্রতিক লেনদেন'),more(1))+(a.length?entries(sorted(a).slice(0,5)):'<p>'+t('Add income or an expense to start tracking this month.','এই মাসের আয় বা খরচ যোগ করো।')+'</p>'))+(d.goals.length?box(head(title(5),more(5))+goals(true)):'')+`</div>`+(reserve||pending||sum(all,owe)||m>=current?`<details class="space box"><summary>${t('Available after commitments','পরিকল্পনার পর অবশিষ্ট')}<b>${hidden?'••••':money(free)}</b></summary><p>${t('Balance less reserved savings, unpaid bills this month and outstanding borrowing.','ব্যালেন্স থেকে সঞ্চয়, বাকি বিল ও দেনা বাদ।')}</p>${m>=current&&!hidden?line(t('Per day through month-end','মাসের শেষ পর্যন্ত প্রতিদিন'),daily):''}</details>`:'')
+else body+=details({a,all,open,bal,income,spent,free,reserve,pending})
+$('main').innerHTML=body+'</article>'+bottom();if(page===1)filterTx()
+}
+
+
+function chart(){
+let months=Array.from({length:range},(_,i)=>shift(m,i+1-range)),data=months.map(h=>[sum(period(h),inc),sum(period(h),cost)]),step=Math.max(1,Math.ceil(Math.max(...data.flat())/4000)*1000),width=innerWidth<600?325:530,W=width-62,X=i=>48+i*W/(range-1),Y=v=>184-v/step*43
+let paths=[0,1].map(j=>{let c=j?'#ff806e':'#00ac89',p=data.map((v,i)=>[X(i),Y(v[j])]),line=p.map(([x,y],i)=>i?`C${x-W/(range-1)*.53} ${p[i-1][1]} ${x-W/(range-1)*.47} ${y} ${x} ${y}`:`M${x} ${y}`).join(' ');return `<defs><linearGradient id="grad${j}" x2="0" y2="1"><stop stop-color="${c}" stop-opacity=".19"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${line} L${X(range-1)} 184H48Z" fill="url(#grad${j})"/><path d="${line}" fill="none" stroke="${c}" stroke-width="3"/>`+p.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" stroke="${c}" stroke-width="2" fill="var(--card)"/>`).join('')}).join('')
+return `<div class=graph><svg class=chart viewBox="0 0 ${width} 220" preserveAspectRatio="none" font-size="12" fill="var(--mut)">${[0,1,2,3,4].map(i=>`<text x="39" y="${Y(i*step)+4}" text-anchor="end">${i?step*i/1000+'k':'0'}</text><path d="M48 ${Y(i*step)}h${W}" stroke="var(--line)" stroke-dasharray="4 4"/>`).join('')}${paths}${months.map((h,i)=>`<text x="${X(i)}" y="210" text-anchor="middle">${width<400&&range===12&&i%2?'':date(h+'-01',{month:'short'})}</text><rect x="${X(i)-W/(range-1)/2}" width="${W/(range-1)}" height="200" fill="transparent" onpointerenter="$('#tip').hidden=false;$('#tip').style.left='${Math.min(64,i*75/(range-1))}%';$('#tip').innerText='${monthName(h)}\\n${kind(0)} ${money(data[i][0])}\\n${kind(1)} ${money(data[i][1])}'" onpointerleave="$('#tip').hidden=true"/>`).join('')}</svg><div hidden class=tip id=tip></div></div>`
+}
+function donut(a,v){
+if(!v)return empty()
+let list=group(a,x=>x.cat,cost).filter(x=>x.amount>0),p=0;if(list.length>5)list.splice(4,Infinity,{name:t('Others','অন্যান্য'),amount:sum(list.slice(4))})
+return `<div class=breakdown><div class=donut style="background:conic-gradient(${list.map((x,i)=>{let start=p;p+=100*x.amount/v;return colors[i]+' '+start+'% '+Math.max(start,p-.55)+'%,var(--card) 0 '+p+'%'}).join(',')})"><div class=hole><small>${t('Total','মোট')}</small><b>${money(v)}</b></div></div><div class=wide>${list.map((x,i)=>`<div class=entry style="padding:9px 0;border:0;gap:5px"><span class=wide><i class=legend style="background:${colors[i]}"></i>${esc(x.name)}</span><b>${Math.round(x.amount/v*100)}%</b></div>`).join('')}</div></div>`
+}
+let wallet=id=>d.wallets.find(x=>x.id===id)?.name||'',item=(table,x,inner)=>btn(inner,`edit('${table}','${x.id}')`,'entry'),describe=(name,s)=>`<span class=wide><b>${esc(name)}</b><small>${esc(s)}</small></span>`
+function entries(a){return a.map(x=>item('tx',x,badge(({Food:20,Transport:21,Housing:22,Shopping:6,Freelance:23})[x.cat]??(x.k===0?8:1),x.k===0?colors[0]:colors[(baseCats.indexOf(x.cat)+3)%6])+describe(x.name||kind(x.k),[x.flow?x.project:x.cat,x.flow?partnerName(x):x.who,x.k===2?wallet(x.w)+' → '+wallet(x.to):wallet(x.w)].filter(Boolean).join(' · '))+`<span class="mut">${date(x.date,{day:"numeric",month:"short",year:"2-digit"})}</span><b class="end ${net(x)>0?'pos':net(x)<0?'neg':''}" style="min-width:88px">${net(x)>0?'+':''}${money(x.k===2?x.amount:net(x))}</b>`)).join('')||empty()}
+let monthsLeft=x=>Math.max(1,(+x.date.slice(0,4)- +current.slice(0,4))*12+ +x.date.slice(5,7)- +current.slice(5)+1)
+function goals(short=false){return d.goals.slice(0,short?3:undefined).map((x,i)=>{let p=Math.round(x.saved*100/x.amount),c=colors[[0,1,3][i%3]],left=Math.max(0,x.amount-x.saved)
+return item('goals',x,badge([23,6,19][i%3],c)+`<div class=wide>${row('<b>'+esc(x.name)+'</b>',`<b>${p}%</b>`)}${bar(p,c)}<small style="margin-top:5px">${money(x.saved)} / ${money(x.amount)}</small>${short?'':`<small>${x.date} · ${x.date<today&&left?t('Overdue','সময় পেরিয়েছে'):money(Math.ceil(left/monthsLeft(x)))+t('/month','/মাস')+' · '+money(Math.ceil(left/Math.max(1,Math.round((Date.parse(x.date)-Date.parse(today))/86400000)+1)))+t('/day','/দিন')}</small>`}</div>`) }).join('')||empty()}
+const line=(n,v)=>`<div class=entry><span class=wide>${esc(n)}</span><b>${money(v)}</b></div>`,list=a=>a.map(x=>line(x.name,x.amount)).join('')||empty(),tabs=(names)=>`<div class=tabs>${names.map((n,i)=>btn(n,`tab=${i};render()`,'pill '+(tab===i?'chosen':''))).join('')}</div>`,panel=s=>`<div class="box space">${s}</div>`,pair=(a,b)=>`<div class=pair>${box(a)}${box(b)}</div>`,cats=()=>[...new Set([...baseCats,...d.budgets.map(x=>x.name),...d.tx.map(x=>x.cat)].filter(Boolean))]
+function filterTx(){let q=$('#query').value.toLowerCase(),f=$('#type').value,v=$('#wall').value
+$('#results').innerHTML=entries(sorted((tab?d.tx:period(m)).filter(x=>(f===''||x.k==f)&&(!v||x.w===v||x.to===v)&&[x.name,x.who,partnerName(x),x.cat,x.note,x.project,x.location,x.date].join(' ').toLowerCase().includes(q))))}
+function pushPanel(){
+ return panel(head('Phone notifications',btn('Manage','pushSettings()','outline'))+'<small>Loan deadlines & follow-ups · 9 AM Dhaka time</small>')
+}
+async function pushSettings(){
+ if(d.demo)return setup()
+ pop('Phone notifications','<p id=pushText>Checking this device…</p><div id=controls></div>')
+ const status=$('#pushText'),controls=$('#controls')
+ const change=s=>status.textContent=s
+ if(/iPhone|iPod|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1){
+ if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches))return change('On iPhone or iPad, use Safari → Share → Add to Home Screen. Open the installed app and return to Settings → Phone notifications.')
+ }
+ if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window))return change('Push is unavailable here. Open this site directly in a browser that supports Web Push.')
+ try{
+ const reg=await navigator.serviceWorker.register('/sw.js',{scope:'/'})
+ await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(reject,10000))])
+ let sub=await reg.pushManager.getSubscription()
+ const call=(action,details=false)=>postApi('/push',{action,device:sub?.toJSON(),details,...{}})
+ let info=await call('pushInfo')
+ function draw(){
+ change(info.enabled?'Enabled on this device':'Off on this device')
+ controls.innerHTML='<p>The day before a deadline, on the due date and on your reminder date. Fully paid loans are skipped.</p><label style="display:flex;gap:10px;align-items:center"><input type=checkbox style="width:20px;height:20px" id=amounts '+(info.details?'checked':'')+'>Show names, actions and amounts on the lock screen</label><p><small>Leave off for private alerts. This device can receive alerts even after your session expires. Sign out to disconnect it.</small></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class=primary id=enablePush>'+(info.enabled?'Save preferences':'Enable notifications')+'</button>'+(info.enabled?'<button class=outline id=testPush>Send test</button><button class="outline neg" id=disablePush>Turn off</button>':'')+'</div>'
+ const bind=(id,fn)=>{let b=controls.querySelector(id);if(b)b.onclick=async()=>{
+ controls.querySelectorAll('button').forEach(el=>el.disabled=true)
+ try{await fn()}catch{change(Notification.permission==='denied'?'Notifications are blocked. Allow them in your browser or phone settings.':'Could not update notifications. Check your connection or try again in 30 seconds.')}
+ finally{controls.querySelectorAll('button').forEach(el=>el.disabled=false)}
+ }}
+ bind('#enablePush',async()=>{
+ let details=controls.querySelector('#amounts').checked
+ if(await Notification.requestPermission()!=='granted')return change('Allow notifications in your browser or phone settings.')
+ if(sub&&!info.enabled){await sub.unsubscribe();sub=null}
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(info.key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))})
+ await call('pushOn',details);info.enabled=true;info.details=details;draw()
+ })
+ bind('#testPush',async()=>{await call('pushTest');change('Test accepted by your push service. Check your notifications.')})
+ bind('#disablePush',async()=>{await call('pushOff');await sub.unsubscribe();sub=null;info.enabled=info.details=false;draw()})
+ }
+ if(status.isConnected)draw()
+ }catch{change('Unable to load push settings. Try opening the website directly in your browser.')}
+}
+
+function loans(rows){
+ const groups=new Map(),items=[]
+ for(const x of [...rows].sort((a,b)=>a.date.localeCompare(b.date)||Number([5,6].includes(a.k))-Number([5,6].includes(b.k)))){
+  if(!x.who||x.k<3||x.k>7)continue
+  let out=x.k===4||x.k===6,key=JSON.stringify([x.who,out])
+  if(!groups.has(key))groups.set(key,[])
+  let q=groups.get(key)
+  if(x.k===5||x.k===6){
+   let paid=Math.round(100*x.amount)
+   while(paid&&q.length){let v=q[0],take=Math.min(v.left,paid);v.left-=take;paid-=take;if(!v.left)q.shift()}
+  }else{
+   let left=Math.round(100*(x.k===7?x.share:x.amount))
+   if(left){let v={x,out,left,initial:left};items.push(v);q.push(v)}
+  }
+ }
+ return items
+}
+function follow(x){return ({call:t('Call','ফোন'),visit:t('Visit','দেখা'),message:t('Message','মেসেজ')})[x.contact]||t('Follow up','যোগাযোগ')}
+function reminders(items){
+ let events=[]
+ for(let v of items)if(v.left){
+ let {x,out,left}=v
+ for(let [date,label] of [[x.deadline,out?t('Pay','দিতে হবে'):t('Collect','পেতে হবে')],[x.followDate,follow(x)]]){
+ if(date)events.push({date,v,label:esc(date+' · '+label+' · '+x.who+' · '+money(left/100))})
+ }}
+ return events.sort((a,b)=>a.date.localeCompare(b.date))
+}
+function loanStrip(all,a,bal){
+ let salary=sum(a,x=>x.k===0&&['salary','বেতন'].includes((x.cat||'').trim().toLowerCase())?x.amount:0)
+ let due=sum(all,owe),back=sum(all,recv)
+ return panel(head(t('Loans & cash','ধার ও নগদ'),btn(title(3),'go(3)','pill'))+'<div class=loanGrid>'+[[t('Salary this month','মাসের বেতন'),salary],[t('To collect','পাবো'),back],[t('To repay','দেবো'),due],[t('Cash less debt','ঋণ বাদে নগদ'),bal-due]].map(([n,v])=>'<div><small>'+n+'</small><strong>'+(hidden?'••••':money(v))+'</strong></div>').join('')+'</div>')
+}
+let loanRows=[]
+function loanPay(i){
+ let v=loanRows[i]
+ day=''
+ edit('tx','',v.out?6:5)
+ if(!$("form [name=who]"))return
+ let el=$('form').elements
+ el.who.value=v.x.who;el.amount.value=v.left/100;el.w.value=v.x.w;el.w.onchange()
+ el.date.value=today;el.date.onchange()
+}
+function loanCard(v){
+ let {x,out,left,initial}=v,i=loanRows.indexOf(v),limit=x.deadline
+ let days=limit?Math.round((Date.parse(limit)-Date.parse(today))/86400000):0
+ let age=Math.round((Date.parse(today)-Date.parse(x.date))/86400000)
+ let status=!left?t('Settled','পরিশোধিত'):!limit?t('No deadline','তারিখ নেই'):limit+' · '+(days===0?t('Due today','আজ শেষ দিন'):days<0?-days+t(' days overdue',' দিন দেরি'):days+t(' days left',' দিন বাকি'))
+ return '<div class="loanItem">'+head(esc(x.who),'<b class="'+(out?'neg':'pos')+'">'+(out?t('Pay','দেবো'):t('Collect','পাবো'))+' '+money(left/100)+'</b>')+
+ '<small>'+esc(kind(x.k)+' · '+x.date+(left?' · '+age+t(' days ago',' দিন আগে'):'')+' · '+wallet(x.w))+'</small>'+
+ line(t('Original','মূল'),initial/100)+line(out?t('Repaid','দিয়েছি'):t('Received back','পেয়েছি'),(initial-left)/100)+bar(100*(initial-left)/initial,'#00ad8b')+
+ '<p class="'+(left&&days<0?'neg':'')+'">'+status+(limit?' · '+Math.round((Date.parse(limit)-Date.parse(x.date))/86400000)+t(' day term',' দিনের মেয়াদ'):'')+'</p>'+
+ (left&&x.followDate?'<p>'+esc(follow(x)+' · '+x.followDate)+'</p>':'')+
+ (x.note||x.location?'<p>'+esc([x.location,x.note].filter(Boolean).join(' · '))+'</p>':'')+
+ btn(t('Edit details','সম্পাদনা'),"edit('tx',loanRows["+i+"].x.id)",'outline')+' '+(left?btn(kind(out?6:5),'loanPay('+i+')','primary'):'')+'</div>'
+}
+function balancesByName(rows){
+ const names=new Map()
+ for(const {x,out,initial,left} of rows){
+  if(!names.has(x.who))names.set(x.who,{name:x.who,net:0,sides:new Map()})
+  let person=names.get(x.who)
+  if(!person.sides.has(out))person.sides.set(out,{out,initial:0,left:0})
+  let side=person.sides.get(out)
+  side.initial+=initial;side.left+=left;person.net+=out?-left:left
+ }
+ return [...names.values()].sort((a,b)=>Number([...b.sides.values()].some(v=>v.left))-Number([...a.sides.values()].some(v=>v.left))||Math.abs(b.net)-Math.abs(a.net))
+}
+function showLoanPerson(index){
+ const el=document.getElementById('loanPerson'+index)
+ if(el){el.open=true;el.scrollIntoView({block:'start',behavior:'smooth'});el.querySelector('summary').focus({preventScroll:true})}
+}
+function byPersonPanel(rows,groups){
+ const people=balancesByName(rows),indexes=new Map([...groups.keys()].map((n,i)=>[n,i]))
+ const signed=v=>'<b class="'+(v<0?'neg':v>0?'pos':'mut')+'">'+(v>0?'+':'')+money(v/100)+'</b>'
+ const metric=(label,amount)=>'<div><small>'+label+'</small><b>'+money(amount/100)+'</b></div>'
+ let content=people.map(p=>{
+ const index=indexes.get(p.name)
+ const add=(borrow,label)=>btn(label,'settlePerson('+index+','+borrow+',true)','loanAction newDebt')
+ const action=(out,label)=>'<button type="button" class="loanAction '+(out?'pay':'receive')+'" onclick="settlePerson('+index+','+out+')" '+(p.sides.get(out)?.left?'':'disabled')+'>'+label+'</button>'
+ const detail=out=>{
+ const v=p.sides.get(out)||{initial:0,left:0},paid=v.initial-v.left
+ const pct=!v.initial?0:v.left?Math.min(99.9,Math.round(paid*1000/v.initial)/10):100
+ return '<div class="loanFigures">'+metric(out?t('Borrowed','ধার নিয়েছি'):t('Lent + shared dues','ধার ও ভাগের পাওনা'),v.initial)+metric(out?t('Repaid','ফেরত দিয়েছি'):t('Received back','ফেরত পেয়েছি'),paid)+
+ '<div><small>'+t('Progress','অগ্রগতি')+'</small>'+(v.initial?'<b>'+pct+'%</b>'+bar(pct,'var(--g)'):'—')+'</div>'+
+ '<div><small>'+(out?t('To repay','দেবো'):t('To collect','পাবো'))+'</small>'+(v.initial&&!v.left?'<b class=pos>'+t('Settled','পরিশোধিত')+'</b>':signed(out?-v.left:v.left))+'</div></div>'
+ }
+ return '<div class="personGroup"><div class="personTop">'+btn(esc(p.name)+' ↗','showLoanPerson('+index+')','personName')+
+ '<div class="personActions">'+add(true,t('Borrow','ধার নিই'))+add(false,t('Lend','ধার দিই'))+action(true,t('Pay','পরিশোধ'))+action(false,t('Receive','গ্রহণ'))+'</div></div>'+
+ detail(true)+detail(false)+(p.sides.size>1?'<div class="personNet">'+t('Net balance','নিট বাকি')+' '+signed(p.net)+'</div>':'')+'</div>'
+ }).join('')
+ return panel(head(t('Loan summary by person','ব্যক্তিভিত্তিক ধারের হিসাব'),'<span class=mut>'+people.length+' '+(people.length===1?t('person','জন'):t('people','জন'))+'</span>')+
+ '<div class="personBook"><small>'+t('− You owe  ·  + You are owed  ·  Select a name for details','− দেবো  ·  + পাবো  ·  বিস্তারিত দেখতে নাম বেছে নাও')+'</small>'+
+ (content||'<p>'+t('Add a loan or shared expense to see balances here.','ধার বা ভাগাভাগি খরচ যোগ করো।')+'</p>')+'</div>')
+}
+function settlePerson(index,out,adding=false){
+ const through=d.tx.filter(x=>x.date.slice(0,7)<=m)
+ const name=[...new Set(through.map(x=>x.who).filter(Boolean))][index]
+ if(!name||busy)return
+ const open=loans(through).filter(v=>v.x.who===name&&v.out===out&&v.left)
+ const currentRows=loans(d.tx).filter(v=>v.x.who===name&&v.out===out&&v.left)
+ const maximum=Math.min(sum(open,v=>v.left),sum(currentRows,v=>v.left))
+ if(!adding&&!maximum)return notify(t('Already settled. See the current month.','পরিশোধ হয়ে গেছে। বর্তমান মাস দেখো।'))
+ const walletId=currentRows[0]?.x.w||through.find(x=>x.who===name&&x.k===(out?4:3))?.w||personal()[0]?.id||d.wallets[0].id
+ const kindId=adding?(out?4:3):(out?6:5)
+ const label=adding?(out?t('Borrow from','ধার নিচ্ছি'):t('Lend to','ধার দিচ্ছি')):out?t('Pay','পরিশোধ'):t('Receive','গ্রহণ')
+ pop(label+' · '+esc(name),'<form id="settlement">'+
+ (adding?'<div id="priorLoan"></div>':line(out?t('Outstanding to repay','দিতে বাকি'):t('Outstanding to collect','পেতে বাকি'),maximum/100))+
+ '<div class="pair space">'+num('amount',t('Amount (৳)','পরিমাণ (৳)'),'',.01)+
+ sel('w',t('Wallet','ওয়ালেট'),walletId,d.wallets.map(w=>[esc(w.id),w.name]))+
+ field('date',t('Date','তারিখ'),today,'date','required max="'+today+'"')+field('note',t('Notes','নোট'))+
+ (adding?field('deadline',t('Repayment deadline','পরিশোধের শেষ দিন'),'','date','max="9999-12-31"')+
+ field('followDate',t('Reminder date','যোগাযোগের তারিখ'),'','date','max="9999-12-31"')+
+ sel('contact',t('Reminder action','করণীয়'),'call',[['call',t('Call','ফোন')],['visit',t('Visit','দেখা')],['message',t('Message','মেসেজ')]]):'')+'</div>'+
+ (adding?'':'<button class="outline space" id="fullPay" type="button">'+t('Full amount','পুরো টাকা')+'</button>')+'<div id="previewPay"></div><small>'+t('Records a payment only. No money is transferred.','শুধু হিসাব সংরক্ষণ হবে। টাকা পাঠানো হবে না।')+'</small><p id="err" role="alert" class="neg"></p><button type="submit" class="primary">'+(adding?t('Save loan','ধার সংরক্ষণ'):t('Save payment','সংরক্ষণ'))+'</button></form>')
+ const form=$('#settlement'),el=form.elements,submit=form.querySelector('[type=submit]')
+ el.amount.inputMode='decimal'
+ const preview=()=>{
+ const date=el.date.value,amount=Math.round(Number(el.amount.value)*100),wallet=d.wallets.find(w=>w.id===el.w.value)
+ const rows=loans(d.tx.filter(x=>x.date<=date)).filter(v=>v.x.who===name&&v.out===out)
+ const original=sum(rows,v=>v.initial),left=sum(rows,v=>v.left),limit=Math.min(maximum,left),remaining=left-amount
+ const cash=wallet.amount+sum(d.tx.filter(x=>x.date<=date),x=>x.w===wallet.id?delta(x):x.to===wallet.id&&x.k===2?x.amount:0)
+ if(adding){
+ el.deadline.min=el.followDate.min=date
+ const principal=original+amount,paid=original-left
+ const pct=principal?Math.min(left+amount?99.9:100,Math.round(paid*1000/principal)/10):0
+ $('#priorLoan').innerHTML=line(out?t('Previously owed','আগের দেনা'):t('Previously due to you','আগের পাওনা'),left/100)
+ $('#previewPay').innerHTML=line(out?t('Total borrowed','মোট নিয়েছি'):t('Lent + shared dues','ধার ও ভাগের পাওনা'),principal/100)+line(out?t('Already repaid','ফেরত দিয়েছি'):t('Already received','ফেরত পেয়েছি'),paid/100)+
+ line(out?t('New amount to repay','নতুন দেনা'):t('New amount to collect','নতুন পাওনা'),(left+amount)/100)+line(t('Wallet after entry','ওয়ালেটে থাকবে'),cash+(out?amount:-amount)/100)+'<p>'+t('Progress','অগ্রগতি')+' · '+pct+'%</p>'
+ return {amount,wallet,date,limit:99999999999900}
+ }
+ el.amount.max=String(limit/100)
+ $('#err').textContent=!limit?t('No outstanding amount on this date.','এই তারিখে বাকি নেই।'):amount>limit?t('Maximum payment is ','সর্বোচ্চ ')+money(limit/100):''
+ $('#previewPay').innerHTML=amount>limit||!limit?'':line(t('Remaining on this date','এই তারিখে বাকি'),remaining/100)+line(t('Wallet after entry','ওয়ালেটে থাকবে'),cash+(out?-amount:amount)/100)+'<p>'+t('Progress','অগ্রগতি')+' · '+(remaining?Math.min(99.9,Math.round((original-remaining)*1000/original)/10):100)+'%</p>'
+ return {amount,wallet,date,limit}
+ }
+ form.oninput=preview
+ if(!adding)$('#fullPay').onclick=()=>{el.amount.value=preview().limit/100;preview()}
+ form.onsubmit=async event=>{
+ event.preventDefault()
+ if(busy||!ready)return
+ const {amount,wallet,date,limit}=preview()
+ if(!date||date>today||!Number.isSafeInteger(amount)||amount<1||amount>limit||!form.reportValidity())return
+ const next=structuredClone(d),previous=m
+ const schedule=adding?{deadline:el.deadline.value,followDate:el.followDate.value,contact:el.contact.value}:{}
+ next.tx.unshift({...schedule,id:uid(),k:kindId,who:name,amount:amount/100,date,w:wallet.id,project:wallet.firm||'',name:kind(kindId),cat:types[kindId],note:el.note.value.trim()})
+ submit.disabled=true
+ m=date.slice(0,7)
+ try{await commit(next,kind(kindId)+' · '+name+' · '+money(amount/100))}
+ finally{if(d!==next)m=previous;submit.disabled=false}
+ }
+ preview();el.amount.focus()
+}
+function peoplePage(all,a,bal){
+ loanRows=loans(all)
+ let events=reminders(loanRows)
+ let cash=sum(a,inc),salary=sum(a,x=>x.k===0&&['salary','বেতন'].includes((x.cat||'').trim().toLowerCase())?x.amount:0)
+ let summary=panel(head(t('Through ','পর্যন্ত ')+monthName(m),btn(title(7),'go(7)','pill'))+
+ '<div class=tabs>'+[3,4,5,6,7].map(k=>btn(kind(k),"edit('tx','',"+k+")",'pill')).join('')+'</div>'+
+ '<div class=loanGrid>'+[false,true].map(out=>{
+ let rows=loanRows.filter(v=>v.out===out),start=sum(rows,v=>v.initial)/100,left=sum(rows,v=>v.left)/100
+ return '<div>'+line(out?t('Total borrowed','মোট নিয়েছি'):t('Lent + shared dues','ধার ও ভাগের পাওনা'),start)+line(out?kind(6):kind(5),start-left)+line(out?t('To repay','দেবো'):t('To collect','পাবো'),left)+'</div>'}).join('')+'</div><small>'+t('Payments settle the oldest debt first for each person.','একই ব্যক্তির আগের ধার আগে পরিশোধ হয়।')+'</small>')
+ let monthly=panel(head(monthName(m),t('Wallet activity','ওয়ালেট'))+
+ line(t('Opening balance','শুরু'),total(shift(m,-1)))+line(t('Salary','বেতন'),salary)+line(t('Other income','অন্য আয়'),cash-salary)+line(t('Expenses','খরচ'),-sum(a,cost))+
+ line(t('Borrowed less repayments','নেওয়া থেকে পরিশোধ বাদ'),sum(a,owe))+line(t('Collections less new lending and shared dues','আদায় থেকে নতুন পাওনা বাদ'),-sum(a,recv))+
+ line(t('Other movements','অন্যান্য পরিবর্তন'),sum(a.filter(x=>x.k>=8),net))+line(t('Closing balance','মোট ব্যালেন্স'),bal)+
+ '<small>'+t('Loan principal changes cash, not income or expenses.','ঋণের আসল আয় বা খরচ নয়।')+'</small>')
+ let groups=new Map()
+ for(let x of all)if(x.who){if(!groups.has(x.who))groups.set(x.who,[]);groups.get(x.who).push(x)}
+ return summary+byPersonPanel(loanRows,groups)+(events.length?panel(head(t('Deadlines & follow-ups','সময় ও যোগাযোগ'),events.length)+events.map(e=>'<div class="entry '+(e.date<today?'neg':'')+'">'+e.label+'</div>').join('')):'')+
+ panel(head(t('People','মানুষ'),groups.size)+([...groups].map(([name,ar],idx)=>'<details id="loanPerson'+idx+'"><summary style="padding:16px 0;cursor:pointer;overflow-wrap:anywhere"><b>'+esc(name)+'</b> · '+t('Collect','পাবো')+' '+money(sum(ar,recv))+' · '+t('Pay','দেবো')+' '+money(sum(ar,owe))+'</summary><div class="row space">'+btn(t('Borrow','ধার নিই'),'settlePerson('+idx+',true,true)','loanAction newDebt')+btn(t('Lend','ধার দিই'),'settlePerson('+idx+',false,true)','loanAction newDebt')+'</div>'+line(t('Lent + shared dues','ধার ও ভাগের পাওনা'),sum(ar,x=>Math.max(0,recv(x))))+line(kind(5),sum(ar.filter(x=>x.k===5)))+line(kind(4),sum(ar.filter(x=>x.k===4)))+line(kind(6),sum(ar.filter(x=>x.k===6)))+line(t('Expenses','খরচ'),sum(ar,cost))+loanRows.filter(v=>v.x.who===name).map(loanCard).join('')+entries(sorted(ar))+'</details>').join('')||empty()))+monthly
+}
+
+function details({a,all,open,bal,income,spent,free,reserve,pending}){
+switch(page){
+case 1:return panel(tabs([monthName(m),t('All dates','সব তারিখ')])+`<div class="row wrap"><input style="min-width:150px" class=wide id=query placeholder="${t('Search description, category, person…','বিবরণ, খাত, ব্যক্তি খুঁজুন')}" oninput="filterTx()"><select id=type class=auto onchange="filterTx()"><option value="">${t('All types','সব ধরন')}</option>${types.map((n,i)=>`<option value="${i}">${kind(i)}</option>`).join('')}</select><select id=wall class=auto onchange="filterTx()"><option value="">${title(2)}</option>${d.wallets.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('')}</select></div><div id=results></div>`)
+case 2:return panel(head(t('Wallet balances','ওয়ালেট ব্যালেন্স'),btn(kind(2),"edit('tx','',2)",'pos'))+d.wallets.map((x,i)=>item('wallets',x,badge(2,colors[i%6])+describe(x.name,t('Opening','শুরু')+' · '+money(balance(x,shift(m,-1))))+money(balance(x,m)))).join('')+line(t('Total','মোট'),bal))+panel(head(t('Invested capital','বিনিয়োগকৃত মূলধন'),btn(kind(10),"edit('tx','',10)",'pos'))+list(group(all.filter(x=>[10,11].includes(x.k)),x=>x.name,x=>-net(x))))
+case 3:return peoplePage(all,a,bal)
+case 4:return panel(head(t('Monthly limits','মাসিক সীমা'))+`<p>${t('Limits repeat each month. Match the transaction category exactly.','প্রতি মাসে একই সীমা। লেনদেনের খাতের নাম মিলিয়ে দাও।')}</p>`+(d.budgets.map(x=>{let v=sum(a.filter(y=>y.cat===x.name),cost);return item('budgets',x,`<div class=wide>${row('<b>'+esc(x.name)+'</b>',money(v)+' / '+money(x.amount))}${bar(v/x.amount*100,v>x.amount?'#f16b58':colors[0])}<small>${money(x.amount-v)} ${t('remaining','বাকি')}</small></div>`)}).join('')||empty())+line(t('Overall limit','মোট সীমা'),sum(d.budgets)))
+case 5:return panel(head(t('Reserved in your wallets','ওয়ালেটে সংরক্ষিত'),money(reserve))+`<p>${t('Update the saved amount when you set money aside. It stays in your wallet.','টাকা আলাদা রাখলে সঞ্চয়ের পরিমাণ আপডেট করো। টাকা ওয়ালেটেই থাকবে।')}</p>`+goals())
+case 6:return panel(line(t('Available after commitments','পরিকল্পনার পর অবশিষ্ট'),free)+(d.wish.map(x=>item('wish',x,badge(6)+describe(x.name,[x.priority,x.date,x.status].join(' · '))+`<span class=end>${money(x.amount)}<small>${x.status==='Pending'?t('After purchase ','কেনার পর ')+money(free-x.amount):''}</small></span>`)).join('')||empty()))
+case 7:{let events=reminders(loans(d.tx)).filter(e=>e.date.startsWith(m)),bills=due(m),days=new Date(+m.slice(0,4),+m.slice(5),0).getDate()
+return panel(`<div class=calendar>${(bn?'রবি সোম মঙ্গল বুধ বৃহ শুক্র শনি':'Sun Mon Tue Wed Thu Fri Sat').split(' ').map(v=>`<b>${v}</b>`).join('')}${'<div></div>'.repeat(new Date(m+'-01T12:00').getDay())}${Array.from({length:days},(_,i)=>{let h=m+'-'+String(i+1).padStart(2,'0'),xs=a.filter(x=>x.date===h),v=sum(xs,net);return btn(`${i+1}${events.some(e=>e.date===h)||bills.some(x=>!x.paid&&x.date===h)?' 🔔':''}<small class="${v<0?'neg':'pos'}">${xs.length?money(v):''}</small>`,`day='${h}';render()`,day===h?'chosen':'')}).join('')}</div>`+(day?head(day,btn(ic(12),`edit('${day>today?'bills':'tx'}')`,'icon'))+entries(a.filter(x=>x.date===day)):''))+(events.length?panel(head(t('Loan reminders','ধারের স্মরণিকা'),btn(title(3),'go(3)','pill'))+events.map(e=>'<div class="entry '+(day===e.date?'pos':'')+'">'+e.label+'</div>').join('')):'')+panel(head(t('Unpaid bills' ,'বাকি বিল'),money(pending))+(bills.map(x=>`<div class=row>${item('bills',x,describe(x.name,x.date+' · '+(x.who||x.repeat))+money(x.amount))}${x.paid?ic(27):btn(t('Pay','পরিশোধ'),`edit('tx','',1,'${x.id}')`,'pill pos')}</div>`).join('')||empty()))}
+case 8:return business(a)
+case 9:{let avg=sum([0,-1,-2],i=>sum(period(shift(m,i)),cost))/3,monthly=(d.expected||income)-avg
+return panel(`<div class=actions>${btn('CSV · Excel','csv()')}${btn(t('Print / PDF','প্রিন্ট / PDF'),'print()')}</div>`+line(t('Opening balance','শুরুর ব্যালেন্স'),open)+line(t('Other net movements','অন্যান্য পরিবর্তন'),bal-open-income+spent)+line(t('Closing balance','শেষের ব্যালেন্স'),bal)+line(t('Available after commitments','পরিকল্পনার পর অবশিষ্ট'),free))+pair(head(t('Income sources','আয়ের উৎস'))+list(group(a.filter(inc),x=>(x.project||t('Personal','ব্যক্তিগত'))+' · '+(x.cat||x.name),inc)),head(t('Expenses by category','খাতভিত্তিক খরচ'))+list(group(a.filter(cost),x=>x.cat||x.name,cost)))+panel(head(t('Balance forecast','ভবিষ্যৎ ব্যালেন্স'))+`<p>${t('Estimate using expected income (or selected month) minus average spending over 3 months, including empty months. Excludes other movements.','প্রত্যাশিত বা নির্বাচিত মাসের আয় থেকে শূন্য মাসসহ ৩ মাসের গড় খরচ বাদ দিয়ে অনুমান। অন্যান্য পরিবর্তন বাদ।')}</p>`+[3,6,12].map(i=>line(monthName(shift(m,i)),bal+monthly*i)).join(''))+panel(head(title(1))+entries(sorted(a)))}
+case 10:return panel(head(t('Recycle bin','ট্র্যাশ'))+(d.trash.map((y,i)=>`<div class=entry>${describe(y.x.name,y.table)}${btn(t('Restore','ফিরিয়ে আনো'),`restore(${i})`,'pill')}</div>`).join('')||empty()))+panel(head(t('Activity','ইতিহাস'))+d.log.map(x=>`<div class=entry>${esc(x)}</div>`).join(''))
+case 11:return panel(head(t('Appearance','থিম'),btn(skinNames[currentSkin()],'themeMenu()')))+pushPanel()+panel(head(t('Language','ভাষা'),btn(bn?'English':'Bangla',"bn=!bn;localStorage.financeLanguage=bn?'bn':'en';render()",'outline')))+panel(head('<span class=row>'+avatar()+esc(d.name)+'</span>',btn(t('Edit profile','প্রোফাইল পরিবর্তন'),'setup()'))+`<p>${d.demo?t('Demo changes stay in this tab. Start a personal ledger to save online.','নমুনা পরিবর্তন এই ট্যাবেই থাকে। অনলাইনে রাখতে নিজের হিসাব শুরু করো।'):t('Private ledger · Saved online with your signed-in account','ব্যক্তিগত হিসাব · অনলাইনে সংরক্ষিত')}</p>`+(d.demo?btn(t('Start my account','নিজের হিসাব শুরু করো'),'setup()','primary space'):'')+`<div class=tabs>${btn(t('Download backup','ব্যাকআপ ডাউনলোড'),`download('finance360.json',JSON.stringify(d),'application/json')`)}${btn(t('Monthly CSV','মাসিক CSV'),'csv()')}</div>`+line(t('Expected monthly income','প্রত্যাশিত মাসিক আয়'),d.expected))}
+}
+
+
+let field=(n,label,v='',type='text',extra='')=>`<label>${label}<input name="${n}" type="${type}" value="${esc(v)}" ${type==='number'?'step=".01" max="999999999999"':''} ${extra}></label>`,sel=(n,label,v,opts)=>`<label>${label}<select name="${n}">${opts.map(([k,s])=>`<option value="${esc(k)}" ${v==k?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`,saveBtn=()=>btn(t('Save','সংরক্ষণ'),'','primary'),options=a=>a.map(n=>[n,n]),num=(n,l,v,min=0)=>field(n,l,v,'number',`required min="${min}"`)
+
+function avatar(photo=d.avatar,display=d.name){
+return `<span class=avatar>${typeof photo==='string'&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(photo)?`<img alt="" src="${photo}">`:esc(display.trim().split(/\s+/).map(x=>x[0]).join('').slice(0,2)||'＋')}</span>`
+}
+async function portrait(file){
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>8*1024*1024)throw Error()
+ let img=await createImageBitmap(file)
+ try{
+ let size=Math.min(img.width,img.height),canvas=document.createElement('canvas')
+ canvas.width=canvas.height=256
+ let ctx=canvas.getContext('2d');ctx.fillStyle='#e4f3ed';ctx.fillRect(0,0,256,256)
+ ctx.drawImage(img,(img.width-size)/2,(img.height-size)/2,size,size,0,0,256,256)
+ return canvas.toDataURL('image/jpeg',.84)
+ }finally{img.close()}
+}
+function setup(){
+let start=d.demo,photo=d.avatar||'',pending=false
+pop(start?t('Set up your profile','প্রোফাইল তৈরি করো'):t('Edit profile','প্রোফাইল পরিবর্তন'),`<form>
+<div class="row space"><div id=portrait>${avatar(photo)}</div><div class=wide><label class="outline upload">${t('Choose photo','ছবি বেছে নাও')}<input type=file id=profilePicture accept="image/jpeg,image/png,image/webp"></label> <button type=button class="neg pill" id=clearPic ${photo?'':'hidden'}>${t('Remove','সরাও')}</button><small class=space>JPG, PNG, WebP · ${t('Up to 8 MB','সর্বোচ্চ ৮ MB')}</small></div></div>
+<div class=pair><div class=full>${field('name',t('Full name','পুরো নাম'),d.name,'text','required maxlength=80 autocomplete=name')}</div>
+${num('expected',t('Expected monthly income','মাসের আনুমানিক আয়'),start?0:d.expected)}
+${start?`<p class=full>${t('Choose the wallets you use and enter their starting balances. Cash is included.','ওয়ালেট বেছে নিয়ে শুরুর ব্যালেন্স দাও। নগদ সবসময় থাকবে।')}</p>`+'<div class="seedChoices full">'+['Cash','bKash','Nagad','BRAC Bank'].map((n,i)=>`<div><label class=seedLabel><input type=checkbox checked ${i?'':'disabled'} onchange="this.form.elements.w${i}.disabled=!this.checked">${n}</label><input type=number name="w${i}" aria-label="${n} opening balance" step=".01" min="0" max="999999999999" value="0" required></div>`).join('')+'</div>':''}</div><p id=err class=neg></p><button class="primary space" id=saveProfile>${t('Save profile','প্রোফাইল সংরক্ষণ')}</button></form>`)
+let form=$('form'),input=$('#profilePicture'),clear=$('#clearPic'),label=$('#portrait'),save=$('#saveProfile'),error=$('#err')
+let preview=()=>{label.innerHTML=avatar(photo,form.elements.namedItem('name').value);clear.hidden=!photo}
+input.onchange=async()=>{let f=input.files[0];if(!f)return
+pending=true;save.disabled=clear.disabled=input.disabled=true;error.textContent=''
+try{photo=await portrait(f);preview()}catch{error.textContent=t('Choose a valid JPG, PNG or WebP under 8 MB.','৮ MB-এর মধ্যে JPG, PNG বা WebP ফাইল দাও।')}
+finally{input.value='';pending=false;save.disabled=clear.disabled=input.disabled=false}}
+clear.onclick=()=>{photo='';preview()}
+form.elements.namedItem('name').oninput=preview
+form.onsubmit=async e=>{e.preventDefault();if(pending||busy)return;let f=Object.fromEntries(new FormData(form)),next=start?fresh():structuredClone(d);next.name=f.name.trim();if(!next.name){error.textContent=t('Enter a name','নাম দাও');return}
+next.avatar=photo;next.expected=+f.expected;if(start)next.wallets=['Cash','bKash','Nagad','BRAC Bank'].flatMap((name,i)=>f['w'+i]===undefined?[]:[{name,amount:+f['w'+i],id:uid()}])
+save.disabled=true;await commit(next,'Profile');save.disabled=false}
+}
+
+const sources={
+bizIn:[['Service fee','সার্ভিস ফি'],['Product sales','পণ্য বিক্রি'],['Project payment','প্রজেক্টের পেমেন্ট'],['Consulting fee','পরামর্শ ফি'],['Subscription revenue','সাবস্ক্রিপশন আয়'],['Commission','কমিশন'],['Other business income','অন্যান্য ব্যবসায়িক আয়']],
+personalIn:[['Salary','বেতন'],['Family support','পারিবারিক সহায়তা'],['Gift','উপহার বা বিনামূল্যে পাওয়া টাকা'],['Freelance','ফ্রিল্যান্সিং'],['Service fee','সার্ভিস ফি'],['Product sales','পণ্য বিক্রি'],['Tuition','টিউশনি'],['Rent received','ভাড়া থেকে আয়'],['Investment profit','বিনিয়োগের লাভ'],['Scholarship','বৃত্তি'],['Other income','অন্যান্য আয়']],
+bizOut:[['Inventory','মালামাল কেনা'],['Materials','কাঁচামাল'],['Staff pay','কর্মীদের বেতন'],['Office rent','অফিস ভাড়া'],['Marketing','বিজ্ঞাপন'],['Hosting & software','হোস্টিং ও সফটওয়্যার'],['Delivery','ডেলিভারি'],['Transport','যাতায়াত'],['Bills','বিল'],['Service charges','সার্ভিস চার্জ'],['Other business expenses','অন্যান্য ব্যবসায়িক খরচ']],
+personalOut:baseCats.map((c,i)=>[c,['খাবার','যাতায়াত','কেনাকাটা','বাসা ভাড়া','শিক্ষা','বন্ধু','পরিবার','ভ্রমণ','বিল','স্বাস্থ্য','উপহার','অন্যান্য'][i]])}
+function categoryInput(){return `<label><span id=catTitle></span><select name=cat></select></label><label id=ownCat hidden>${t('Custom category','নিজের খাত লিখো')}<input name=customCat maxlength=64 disabled></label>`}
+function accountInput(v){return sel('project',t('Personal / business','ব্যক্তিগত / ব্যবসা'),v,[['',t('Personal','ব্যক্তিগত')],...firms().map(n=>[n,t('Business · ','ব্যবসা · ')+n])])}
+function categoryForm(els,type,initial=''){
+let previous='',cat=els.cat,custom=els.customCat
+function update(force){
+let k=type(),biz=els.project.value,key=(biz?'biz':'personal')+(k===0?'In':'Out'),scope=JSON.stringify([k,biz])
+if(previous===scope&&force===undefined)return
+let v=force??(!previous?initial:'');previous=scope
+let options=[...([0,1,7].includes(k)?sources[key]:[[types[k],kind(k)]])]
+for(let x of d.tx)if(x.k===k&&(x.project||'')===biz&&x.cat&&!options.some(a=>a[0]===x.cat))options.push([x.cat,x.cat])
+if(v&&!options.some(a=>a[0]===v))options.push([v,v])
+$('#catTitle').textContent=k===0?t('Income source','আয়ের উৎস'):k===1||k===7?t('Expense category','খরচের খাত'):t('Category','খাত')
+cat.innerHTML=`<option value="">${t('Select category','খাত বেছে নাও')}</option>`+options.map(([a,b])=>`<option value="${esc(a)}">${esc(bn&&a!==b?b+' · '+a:a)}</option>`).join('')+`<option value="__add__">+ ${t('Custom category','নিজের খাত')}</option>`
+cat.value=v||([0,1,7].includes(k)?'':types[k]);custom.value='';cat.onchange()
+if(els.who)els.who.parentElement.firstChild.textContent=k===0?t('Payer / customer','কার কাছ থেকে / গ্রাহক'):t('Person / payee','ব্যক্তি / প্রাপক')
+}
+cat.onchange=()=>{let own=cat.value==='__add__'&&!cat.disabled;$('#ownCat').hidden=!own;custom.required=own;custom.disabled=!own}
+els.project.onchange=()=>{let wallet=firmWallet(els.project.value)||personal()[0];if(wallet)els.w.value=wallet.id;update()}
+els.w.onchange=()=>{let wallet=d.wallets.find(w=>w.id===els.w.value);els.project.value=wallet?.firm||'';update()}
+els.k?.addEventListener('change',()=>update())
+els.formRefresh=update;update()
+}
+function normalizeCategory(obj){if(obj.cat==='__add__')obj.cat=(obj.customCat||'').trim();delete obj.customCat}
+
+
+function edit(table,id='',k=page===3?3:1,link=''){
+let original=d[table].find(z=>z.id===id)
+if(table==='tx'&&original?.flow)return movement(original.flow,id)
+let old=d[table].find(x=>x.id===id),bill=d.bills.find(x=>x.id===link),wish=d.wish.find(x=>x.id===link),x=old||{k,date:day||(m===current?today:m+'-01'),project:page===8?selectedBiz:'',w:(page===8?firmWallet(selectedBiz)?.id:null)||personal()[0]?.id,name:bill?.name||wish?.name,amount:bill?.amount||wish?.amount,who:bill?.who,cat:bill?'Bills':wish?'Shopping':'',bill:bill?.id,forMonth:bill?m:'',purchase:wish?.id},tx=table==='tx',wallets=d.wallets.map(w=>[w.id,w.name]),names={tx:1,wallets:2,budgets:4,goals:5,wish:6,bills:7},label=table==='budgets'?t('Category','খাত'):tx?t('Description','বিবরণ'):t('Name','নাম'),amount=num('amount',table==='wallets'?t('Initial balance','শুরুর ব্যালেন্স'):t('Amount (৳)','পরিমাণ (৳)'),x.amount,table==='wallets'?-999999999:.01)
+let data=`<datalist id=firms>${firms().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><datalist id=cats>${cats().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`,name=field('name',label,x.name,'text',(tx?'':'required ')+(table==='budgets'?'list=cats':'')),dt=field('date',tx?t('Date','তারিখ'):t('Target date','তারিখ'),x.date,'date','required '+(tx?'max="'+today+'"':'')),who=field('who',t('Person / payee','ব্যক্তি / প্রাপক'),x.who),note=field('note',t('Notes','নোট'),x.note),fields=name+amount
+if(tx)fields=sel('k',t('Type','ধরন'),x.k,types.map((_,i)=>[i,kind(i)]))+amount+name+dt+accountInput(x.project||d.wallets.find(w=>w.id===x.w)?.firm||'')+sel('w',t('Wallet','ওয়ালেট'),x.w,wallets)+sel('to',t('Destination wallet','গন্তব্য ওয়ালেট'),x.to||wallets[1]?.[0],wallets)+categoryInput()+who+num('share',t('Their share (৳)','তার ভাগ (৳)'),x.share??'',.01)+field('location',t('Location','স্থান'),x.location)+note+`<label class=full>${t('Receipt image','রসিদের ছবি')}<input type=file accept="image/*" id=photo></label>`
+if(tx){
+ data+='<datalist id=knownPeople>'+[...new Set(d.tx.map(z=>z.who).filter(Boolean))].map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>'
+ fields+=field('deadline',t('Repayment deadline','পরিশোধের শেষ দিন'),x.deadline,'date')+field('followDate',t('Reminder date','যোগাযোগের তারিখ'),x.followDate,'date')+sel('contact',t('Reminder action','করণীয়'),x.contact,[['call',t('Call','ফোন')],['visit',t('Visit','দেখা')],['message',t('Message','মেসেজ')]])
+}
+if(table==='goals')fields+=num('saved',t('Already saved','জমা হয়েছে'),x.saved||0)+dt+note
+if(table==='bills')fields+=dt+who+sel('repeat',t('Repeat','পুনরাবৃত্তি'),x.repeat,options(['Once','Monthly']))+note
+if(table==='wish')fields+=dt+sel('priority',t('Priority','অগ্রাধিকার'),x.priority,options(['High','Medium','Low']))+field('url',t('Product URL','পণ্যের লিংক'),x.url,'url')+field('location',t('Store','দোকান'),x.location)+sel('status',t('Status','অবস্থা'),x.status,options(['Pending','Purchased','Cancelled']))+note+`<label>${t('Product image','পণ্যের ছবি')}<input type=file accept="image/*" id=photo></label>`
+pop(title(names[table]),data+`<form><div class=pair>${fields}</div>${x.image?.startsWith('data:image/jpeg;base64,')?`<img style="width:100%" src="${esc(x.image)}">`:''}${x.url&&/^https?:\/\//i.test(x.url)?`<a href="${esc(x.url)}" target=_blank rel=noopener>${t('View product','পণ্য দেখো')}</a>`:''}<p id=err class=neg></p><div class="between space">${old?`<button type=button class=neg id=del>${t('Move to trash','ট্র্যাশে পাঠাও')}</button>`:'<span></span>'}${saveBtn()}</div></form>`+(old&&table==='wish'&&x.status==='Pending'?btn(t('Record purchase','কেনার খরচ যোগ'),`edit('tx','',1,'${id}')`,'outline space'):''))
+let form=$('form'),el=form.elements,err=s=>$('#err').textContent=s
+if(tx){el.who.setAttribute('list','knownPeople');el.date.onchange=()=>{el.deadline.min=el.followDate.min=el.date.value;el.deadline.max=el.followDate.max='9999-12-31'};el.date.onchange();el.amount.oninput=()=>{if(+el.k.value===7)el.share.value=Math.round(+el.amount.value*50)/100||''};let change=()=>{let i=+el.k.value;for(let [n,b]of [...['deadline','followDate','contact'].map(n=>[n,[3,4,7].includes(i)]),['to',i===2],['share',i===7],['who',i!==2],['cat',i!==2]]){el[n].disabled=!b;el[n].parentElement.hidden=!b}el.who.required=i>=3&&i<=7;if(i===7&&!el.share.value)el.share.value=Math.round(+el.amount.value*50)/100||''};el.k.onchange=change;change();categoryForm(el,()=>+el.k.value,x.cat)}
+if(old?.firm){el.namedItem('name').readOnly=true;$('#del').hidden=true}
+if(old)$('#del').onclick=()=>{let next=structuredClone(d);if(table==='wallets'&&(d.wallets.length===1||d.tx.some(y=>y.w===id||y.to===id)))return err(t('Keep at least one wallet. Used wallets cannot be removed.','ব্যবহৃত বা একমাত্র ওয়ালেট মুছতে পারবে না।'));next[table]=next[table].filter(y=>y.id!==id);next.trash.unshift({table,x});if(x.purchase){let w=next.wish.find(y=>y.id===x.purchase);if(w)w.status='Pending'}commit(next,'Deleted '+x.name)}
+form.onsubmit=async e=>{e.preventDefault();let y=Object.fromEntries(new FormData(form));for(let n in y)y[n]=['amount','share','saved','k'].includes(n)?+y[n]:y[n].trim()
+if(tx&&[y.deadline,y.followDate].some(v=>v&&!/^\d{4}-\d{2}-\d{2}$/.test(v)))return err(t('Enter a four-digit year.','চার অঙ্কের বছর দাও।'))
+if(tx)normalizeCategory(y)
+
+if(tx&&!y.name&&y.cat)y.name=y.cat;if(!y.name)return err(t('Name required','নাম দাও'))
+if(tx&&!y.cat)y.cat=y.k===0?'Other income':'Other';if(tx&&y.k===2&&y.w===y.to)return err(t('Choose two different wallets','দুটি ভিন্ন ওয়ালেট বেছে নাও'))
+if(tx&&y.k===7&&y.share>y.amount)return err(t('Share exceeds total','ভাগ মোটের চেয়ে বেশি'))
+if(tx&&[3,4,5,6,7].includes(y.k)&&!y.who)return err(t('Enter person','ব্যক্তির নাম দাও'))
+if((x.bill||x.purchase)&&y.k!==1)return err(t('Keep this linked payment as an expense','সংযুক্ত পেমেন্ট খরচ হিসেবে রাখো'))
+if(['budgets','wallets'].includes(table)&&d[table].some(z=>z.name===y.name&&z.id!==id))return err(t('Name already used','এই নাম আছে'))
+if(tx){let b=d.wallets.find(w=>w.id===y.w)?.firm;if(b&&y.project&&b!==y.project)return err(t('Choose the matching business wallet','সঠিক ব্যবসার ওয়ালেট বেছে নাও'));if(b)y.project=b}
+let obj={partners:old?.partners,splits:old?.splits,firm:old?.firm,id:id||uid(),bill:x.bill,forMonth:x.forMonth,purchase:x.purchase,image:x.image,...y}
+if($('#photo')?.files[0]){try{let im=await createImageBitmap($('#photo').files[0]),cv=document.createElement('canvas'),r=Math.min(1,720/Math.max(im.width,im.height));cv.width=im.width*r;cv.height=im.height*r;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);obj.image=cv.toDataURL('image/jpeg',.65)}catch{return err('Invalid image')}}
+let next=structuredClone(d);if(old)next[table][d[table].indexOf(old)]=obj;else next[table].unshift(obj)
+if(obj.purchase){let product=next.wish.find(w=>w.id===obj.purchase);if(product)product.status='Purchased'}
+if(tx){m=y.date.slice(0,7);if(page===8)selectedBiz=y.project;}else if(table==='bills')m=y.date.slice(0,7)
+commit(next,(old?'Updated ':'Added ')+obj.name+' · '+money(obj.amount))}
+}
+function restore(i){let n=structuredClone(d),{table,x}=n.trash.splice(i,1)[0];if(table==='tx'&&(!wallet(x.w)||x.to&&!wallet(x.to)))return notify('Restore wallet first');if(x.bill&&n.tx.some(z=>z.bill===x.bill&&z.forMonth===x.forMonth))return notify('Already paid');n[table].unshift(x);commit(n,'Restored '+x.name)}
+async function commit(next,msg){
+if(busy||!ready)return;
+let dues=new Map()
+for(let y of [...next.tx].sort((a,b)=>a.date.localeCompare(b.date)||Number([5,6].includes(a.k))-Number([5,6].includes(b.k)))){
+if(!y.who||![3,4,5,6,7].includes(y.k))continue
+let key=y.who+'·'+([4,6].includes(y.k)?'D':'R')
+let val=(dues.get(key)||0)+Math.round((recv(y)+owe(y))*100)
+if(val<0){let warning=t('Repayment exceeds the recorded balance for ','পরিশোধের পরিমাণ বকেয়ার চেয়ে বেশি · ')+y.who;if($('#err'))$('#err').textContent=warning;else notify(warning);return}
+dues.set(key,val)}
+busy=true;next.log.unshift(new Date().toLocaleString()+' · '+msg)
+try{if(!next.demo){let res=await fetch('/ledger',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({data:JSON.stringify(next),revision})});if(!res.ok)throw Error(res.status===409?'Updated on another device. Reload first.':res.status===413?'Ledger full. Reduce attachments.':'Save failed. Try again.');revision++}
+d=next;modal.close();render();notify(d.demo?t('Updated in demo','নমুনা আপডেট হয়েছে'):t('Saved online','সংরক্ষিত হয়েছে'))}catch(e){if($('#err'))$('#err').textContent=e.message;else notify(e.message)}finally{busy=false}}
+function pickMonth(){pop(t('Select month','মাস বেছে নাও'),`<div class="space row">${btn('‹',`changeMonth(shift(m,-1))`)}<input type=month value="${m}" onchange="if(this.value)changeMonth(this.value)">${btn('›',`changeMonth(shift(m,1))`)}</div>`+btn(t('This month','এই মাস'),`changeMonth(current)`,'primary space'))}
+function changeMonth(h){m=h;day='';tab=0;modal.close();render()}
+function download(name,data,type){let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+function csv(){download('finance-'+m+'.csv','\ufeff'+[['Date','Type','Description','Amount','Wallet','To','Category','Person','Project','Share','Notes'],...sorted(period(m)).map(x=>[x.date,flowName(x.flow||x.k),x.name,x.amount,wallet(x.w),wallet(x.to),x.cat,x.flow?partnerName(x):x.who,x.project,x.share,x.note])].map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
+
+let selectedBiz=''
+const firms=()=>[...new Set([...d.wallets.map(w=>w.firm),...d.tx.map(x=>x.project)].filter(Boolean))],firmWallet=n=>d.wallets.find(w=>w.firm===n),personal=()=>d.wallets.filter(w=>!w.firm),flowName=k=>k===12?t('Capital deposit','মূলধন জমা'):k===13?t('Owner draw','নিজের জন্য তোলা'):kind(k)
+function bottom(){
+let nav=(i,n)=>btn(ic(i,21)+n,`go(${i})`,page===i?'pos':'mut')
+return `<nav class=dock>${nav(0,t('Home','হোম'))}${nav(1,t('History','লেনদেন'))}<button aria-label="Quick add" class=quick onclick="quickEntry()">${ic(12,31)}</button>${nav(8,title(8))}<button class=mut onclick="event.stopPropagation();$('aside').classList.add('open')">${ic(15,21)}${t('More','আরও')}</button></nav>`}
+function quickEntry(){
+let firm=page===8?selectedBiz:''
+pop(t('Quick entry','দ্রুত লেনদেন'),`<form id=qform><div class="row space"><button type=button class="wide outline" id=out>${ic(18)}${kind(1)}</button><button type=button class="wide outline" id=incoming>${ic(17)}${kind(0)}</button></div><div class=pair><div class=full>${num('amount',t('Amount (৳)','পরিমাণ (৳)'),'','.01')}</div><div class=full>${field('name',t('Description','বিবরণ'),'','text','placeholder="'+t('Optional','ঐচ্ছিক')+'"')}</div>${accountInput(firm)}${sel('w',t('Wallet','ওয়ালেট'),(firmWallet(firm)||personal()[0])?.id,d.wallets.map(w=>[w.id,w.name]))}${categoryInput()}${field('date',t('Date','তারিখ'),today,'date','required max="'+today+'"')}<div class=full>${field('who',t('Person / payee','ব্যক্তি / প্রাপক'))}</div></div><p id=err class=neg></p><div class=between><button type=button class=pos id=advanced>${t('More options','আরও অপশন')}</button>${saveBtn()}</div></form>`)
+let k=1,f=$('#qform'),e=f.elements
+function toggle(i){k=i;$('#out').className='wide outline '+(k?'expenseOn':'');$('#incoming').className='wide outline '+(!k?'chosen':'');e.formRefresh?.()}
+toggle(1);$('#out').onclick=()=>toggle(1);$('#incoming').onclick=()=>toggle(0)
+categoryForm(e,()=>k)
+$('#advanced').onclick=()=>{let vals=Object.fromEntries(new FormData(f));normalizeCategory(vals);edit('tx','',k);let z=$('form').elements;for(let n in vals)if(n!=='cat')z[n].value=vals[n];z.formRefresh(vals.cat)}
+e.amount.inputMode='decimal';e.amount.focus()
+f.onsubmit=ev=>{ev.preventDefault();let r=Object.fromEntries(new FormData(f));r.k=k;normalizeCategory(r);r.name=r.name.trim()||r.cat.trim()||kind(k);r.cat=r.cat.trim()||(k?'Other':'Other income');r.id=uid();r.amount=+r.amount;let next=structuredClone(d);next.tx.unshift(r);m=r.date.slice(0,7);if(page===8)selectedBiz=r.project;commit(next,r.name+' · '+money(r.amount))}
+}
+function addFirm(existing=false){
+pop(t('Business wallet','ব্যবসার ওয়ালেট'),`<form><div class=space>${field('name',t('Business name','ব্যবসার নাম'),existing?selectedBiz:'','text','required maxlength=55 '+(existing?'readonly':''))}</div><div class=space>${num('start',t('Opening cash (৳)','শুরুর নগদ (৳)'),0)}</div><p>${t('Use zero for money already in another wallet. Move it with Capital deposit.','টাকা অন্য ওয়ালেটে থাকলে শূন্য রাখো। পরে মূলধন জমা দিয়ে স্থানান্তর করো।')}</p><p class=neg id=err></p><div class=space>${saveBtn()}</div></form>`)
+$('form').onsubmit=e=>{e.preventDefault();let f=e.target.elements,n=f.name.value.trim(),next=structuredClone(d);if(!n||!existing&&firms().some(s=>s.toLowerCase()===n.toLowerCase())||firmWallet(n))return $('#err').textContent=t('Choose a unique name','আলাদা নাম দাও');selectedBiz=n;next.wallets.push({name:'🏢 '+n,firm:n,id:uid(),amount:+f.start.value});commit(next,'Business · '+n)}}
+
+const sharesAt=(b,h)=>[...(b.splits||[])].filter(s=>s.from<=h).sort((x,y)=>y.from.localeCompare(x.from))[0]?.rates||{}
+const partnerName=x=>firmWallet(x.project)?.partners?.find(p=>p.id===x.partner)?.name||''
+function allocation(b,rows){
+let out=b.partners.map(p=>({...p,capital:0,taken:0,earned:0})),months=new Map()
+for(let x of rows){
+let h=x.date.slice(0,7),p=out.find(z=>z.id===x.partner)
+months.set(h,(months.get(h)||0)+Math.round((inc(x)-cost(x))*100))
+if(p&&x.flow===12)p.capital+=Math.round(x.amount*100)
+if(p&&x.flow===13)p.taken+=Math.round(x.amount*100)
+}
+for(let [h,netProfit] of months){
+let rates=sharesAt(b,h),parts=out.map(p=>{let raw=Math.abs(netProfit)*((rates[p.id]||0)/10000);return {p,whole:Math.floor(raw),rem:raw%1}}).sort((a,b)=>b.rem-a.rem)
+let extra=Math.abs(netProfit)-sum(parts,v=>v.whole)
+parts.forEach((v,i)=>v.p.earned+=Math.sign(netProfit)*(v.whole+(i<extra?1:0)))
+}
+return out
+}
+function managePartners(){
+let b=firmWallet(selectedBiz)
+if(!b)return addFirm(true)
+let start=b.splits?.length?(tab?current:m):'0001-01',people=structuredClone(b.partners||[]),existing=people.length,rates=sharesAt(b,start)
+if(!existing)people.push({name:d.name,id:uid()},{name:'',id:uid()})
+pop(t('Manage partners','পার্টনার পরিচালনা'),`<p>${esc(b.firm)}</p><form id=splitForm>${existing?`<div class=space>${field('since',t('Apply from month','যে মাস থেকে কার্যকর'),start,'month','required max="'+current+'"')}<small>${t('Earlier months keep their shares. Later scheduled changes still apply.','আগের মাস এবং পরবর্তী নির্ধারিত ভাগ অপরিবর্তিত থাকবে।')}</small></div>`:`<p>${t('First split applies to all recorded months. Include yourself.','প্রথম ভাগ সব মাসে প্রযোজ্য। নিজেকেও তালিকায় রাখো।')}</p>`}<div id=partnerInputs></div><div class="between space"><button type=button class=pos id=morePartner>${ic(12)}${t('Add partner','পার্টনার যোগ')}</button><b id=percent></b></div><p>${t('Set a departing partner to 0% to keep their history.','কেউ চলে গেলে ইতিহাস রাখতে তার শেয়ার ০% করো।')}</p><p id=err class=neg></p><div class=space>${saveBtn()}</div></form>`)
+let f=$('#splitForm')
+let total=()=>{let v=sum([...f.querySelectorAll('.rate')],e=>Math.round(e.value*100));$('#percent').textContent=v/100+'% / 100%';$('#percent').className=v===10000?'pos':'neg';return v}
+function add(p,i){let div=document.createElement('div');div.className='row space';div.innerHTML=`<label class=wide>${t('Partner','পার্টনার')} ${i+1}<input maxlength=55 required name="n${i}" value="${esc(p.name)}"></label><label style="width:28%">${t('Share','শেয়ার')} %<input class=rate type=number min=0 max=100 step=.01 required name="r${i}" value="${existing?(rates[p.id]||0)/100:''}"></label>`+(i>=existing?`<button type=button aria-label="Remove row">${ic(16)}</button>`:'');$('#partnerInputs').append(div);if(i>=existing)div.querySelector('button').onclick=()=>{div.remove();people[i]=null;total()}}
+people.forEach(add);total();f.oninput=total
+$('#morePartner').onclick=()=>{let p={name:'',id:uid()};add(p,people.length);people.push(p);total()}
+if(existing)f.elements.since.onchange=e=>{start=e.target.value;rates=sharesAt(b,start);people.forEach((p,i)=>{if(p)f.elements['r'+i].value=(rates[p.id]||0)/100});total()}
+f.onsubmit=e=>{e.preventDefault();let next=structuredClone(d),w=next.wallets.find(x=>x.id===b.id),names=new Set(),split={from:start,rates:{}},err=s=>$('#err').textContent=s
+if(total()!==10000)return err(t('Shares must total 100%.','শেয়ার যোগ করে ১০০% হতে হবে।'))
+w.partners=[]
+for(let [i,p] of people.entries()){if(!p)continue;let name=f.elements['n'+i].value.trim();if(!name||names.has(name.toLowerCase()))return err(t('Enter a unique name for each partner.','আলাদা নাম দাও।'));names.add(name.toLowerCase());w.partners.push({id:p.id,name,access:p.access});split.rates[p.id]=Math.round(f.elements['r'+i].value*100)}
+w.splits=[...(w.splits||[]).filter(s=>s.from!==start),split];commit(next,b.firm+' · '+t('Partner shares','পার্টনার শেয়ার')+' · '+w.partners.map(p=>p.name+' '+split.rates[p.id]/100+'%').join(', '))}
+}
+function partnerPanel(b,items){
+let label=t('Partners','পার্টনার'),has=b?.partners?.length
+let top=head(label,btn(ic(3)+t(has?'Manage shares':'Set up partners',has?'শেয়ার বদলাও':'পার্টনার যোগ'),b?'managePartners()':'addFirm(true)','outline'))
+if(!has)return panel(top+`<p>${b?t('Add yourself and your partners to split this business’s profit.','লাভ ভাগ করতে নিজেকে ও অংশীদারদের যোগ করো।'):t('Create the business wallet first.','আগে ব্যবসার ওয়ালেট তৈরি করো।')}</p>`)
+let end=tab?current:m,through=d.tx.filter(x=>x.project===b.firm&&x.date.slice(0,7)<=end),unassigned=through.filter(x=>x.flow&&!x.partner),rates=sharesAt(b,end),periodParts=allocation(b,items)
+let parts=allocation(b,through).map((p,i)=>{
+let v=periodParts[i],due=p.earned-p.taken,c=colors[i%6],history=sorted(through.filter(x=>x.partner===p.id))
+return `<section class=stake><div class=row>${badge(3,c)}<div class=wide><h2>${esc(p.name)}</h2><small>${(rates[p.id]||0)/100}% · ${monthName(end)}</small></div></div>${line(t('Capital invested','মোট মূলধন'),p.capital/100)}${line(t('Profit share','লাভের ভাগ'),p.earned/100)}${line(t('Withdrawn','মোট নিয়েছে'),p.taken/100)}<div class="${due<0?'neg':'pos'}">${line(due<0?t('Deficit / overdrawn','ঘাটতি বা অতিরিক্ত উত্তোলন'):t('Remaining share','বাকি পাওনা'),Math.abs(due)/100)}</div>${!tab?`<small>${monthName(m)} · ${t('Profit','লাভ')} ${money(v.earned/100)} · ${t('Draw','তোলা')} ${money(v.taken/100)}</small>`:''}<div class=tabs>${btn(ic(12,16)+t('Invest','মূলধন দিন'),`movement(12,'','${p.id}')`,'pill pos')}${btn(t('Withdraw','উত্তোলন'),`movement(13,'','${p.id}')`,'pill')}</div><div class=tabs>${btn(ic(24,16)+' PDF',`ownerStatement('${p.id}')`,'pill')}${btn(t('Invite / access','ইনভাইট ও অনুমতি'),`grant('${p.id}')`,p.access?'pill chosen':'pill')}</div><details><summary>${t('History','ইতিহাস')} (${history.length})</summary>${history.map(x=>item('tx',x,describe(flowName(x.flow),x.date)+money(x.amount))).join('')||empty()}</details></section>`}).join('')
+return panel(top+`<p>${t('Totals through ','মোট হিসাব ')+monthName(end)} · ${t('Profit and losses follow monthly shares. Capital is separate.','লাভ ও লোকসান মাসের শেয়ার অনুযায়ী ভাগ হয়। মূলধন আলাদা।')}</p>`+(unassigned.length?`<details class="space notice" open><summary>${t('Unassigned deposits or draws','নামবিহীন জমা বা উত্তোলন')} (${unassigned.length})</summary><p>${t('Tap each entry to assign it. Excluded from partner totals until assigned.','নাম দিতে লেনদেনে চাপো। নাম না দিলে পার্টনারের হিসাবে আসবে না।')}</p>${entries(unassigned)}</details>`:'')+`<div class=stakes>${parts}</div><details class=space><summary>${t('Share history','শেয়ার পরিবর্তনের ইতিহাস')}</summary>${[...b.splits].sort((a,b)=>b.from.localeCompare(a.from)).map(s=>`<p><b>${s.from==='0001-01'?t('Initial','শুরু'):s.from}</b> · ${b.partners.filter(p=>s.rates[p.id]).map(p=>esc(p.name)+' '+s.rates[p.id]/100+'%').join(' · ')}</p>`).join('')}</details>`)
+}
+
+function movement(mode,id='',pid=''){
+let old=d.tx.find(x=>x.id===id),n=old?.project||selectedBiz,b=firmWallet(n),deposit=mode===12
+if(!b)return addFirm(true)
+let users=b.partners||[],selected=old?.partner||pid,external=t('External partner · outside my wallets','বাইরের অংশীদার · আমার ওয়ালেট নয়')
+pop(flowName(mode),`<p>${esc(n)}</p><form><div class=pair>${num('amount',t('Amount (৳)','পরিমাণ (৳)'),old?.amount||'',.01)}${field('date',t('Date','তারিখ'),old?.date||(m<current?m+'-01':today),'date','required max="'+today+'"')}${users.length?`<div class=full>${sel('partner',t('Partner','পার্টনার'),selected,[['',t('Choose partner','পার্টনার বেছে নাও')],...users.map(p=>[p.id,p.name])])}</div>`:''}<div class=full>${sel('personal',deposit?t('From wallet','যে ওয়ালেট থেকে'):t('To wallet','যে ওয়ালেটে'),old?(old.k===2?(deposit?old.w:old.to):'outside'):(users.length?'':personal()[0].id),[...(users.length?[['',t('Select wallet or external partner','ওয়ালেট বা বাইরের পার্টনার বেছে নাও')]]:[]),...personal().map(w=>[w.id,w.name]),['outside',external]])}</div><div class=full>${field('note',t('Notes','নোট'),old?.note)}</div></div><p>${t('Choose your own wallet for an internal transfer or External partner for outside funds. Profit stays unchanged.','নিজের টাকা হলে নিজের ওয়ালেট, অন্যের হলে বাইরের অংশীদার বেছে নাও। লাভ বদলাবে না।')}</p><p id=err class=neg></p><div class="between space">${old?'<button type=button class=neg id=remove>'+t('Move to trash','ট্র্যাশে পাঠাও')+'</button>':'<span></span>'}${saveBtn()}</div></form>`)
+if(old)$('#remove').onclick=()=>{let a=structuredClone(d);a.tx=a.tx.filter(x=>x.id!==id);a.trash.unshift({table:'tx',x:old});commit(a,'Deleted '+old.name)}
+$('form').onsubmit=e=>{e.preventDefault();let {date,amount,personal:p,note,partner}=Object.fromEntries(new FormData(e.target)),a=structuredClone(d),x={date,amount:+amount,note,partner,k:p==='outside'?(deposit?8:9):2,flow:mode,w:p==='outside'?b.id:deposit?p:b.id,to:p==='outside'?undefined:deposit?b.id:p,name:flowName(mode),cat:'Capital',project:n,id:id||uid()};if(!p)return $('#err').textContent=t('Select a wallet or external partner','ওয়ালেট বা বাইরের পার্টনার বেছে নাও');if(users.length&&!partner)return $('#err').textContent=t('Select a partner','পার্টনার বেছে নাও');if(id)a.tx[a.tx.findIndex(z=>z.id===id)]=x;else a.tx.unshift(x);m=date.slice(0,7);commit(a,n+' · '+x.name+' '+money(x.amount))}}
+function business(a){
+let names=firms(),all=tab?d.tx:a
+if(!names.includes(selectedBiz))selectedBiz=''
+let items=all.filter(x=>x.project&&(!selectedBiz||x.project===selectedBiz)),b=firmWallet(selectedBiz),profit=ar=>sum(ar,inc)-sum(ar,cost),amount=k=>sum(items.filter(x=>(x.flow||x.k)===k)),cash=sum(d.wallets.filter(x=>x.firm&&(!selectedBiz||x.firm===selectedBiz)),w=>balance(w,tab?'9999-12':m))
+let cards=names.map((n,i)=>{let ar=all.filter(x=>x.project===n);return btn(badge(8,colors[i%6])+describe(n,t('Profit ','লাভ ')+money(profit(ar))+' · '+(firmWallet(n)?.partners?.length||0)+t(' partners',' পার্টনার')),`selectedBiz=firms()[${i}];render()`,n===selectedBiz?'firm chosen':'firm outline')}).join('')
+let forms=selectedBiz?`<div class="tabs businessActions">${btn(ic(3)+t('Partners','পার্টনার'),"document.querySelector('.partner-anchor').scrollIntoView({behavior:'smooth'})",'outline pos')}${[0,1,12,10,11,13].map(k=>btn(flowName(k),k>=12?`movement(${k})`:`edit('tx','',${k})`,k===0?'primary':'outline')).join('')}</div>`:''
+return panel(head(t('My businesses','আমার ব্যবসা'),btn(ic(12)+t('Add business','ব্যবসা যোগ'),'addFirm()','primary'))+tabs([monthName(m),t('All dates','সব তারিখ')])+`<div class="row wrap">${btn(t('All','সব'),"selectedBiz='';render()",selectedBiz?'outline':'outline chosen')}${cards}</div>`+(!names.length?`<p>${t('Create one wallet per business to start tracking.','প্রতিটি ব্যবসার জন্য একটি আলাদা ওয়ালেট তৈরি করো।')}</p>`:''))+(!names.length?'':panel(head(esc(selectedBiz||t('All businesses','সব ব্যবসা')),selectedBiz&&!b?btn(t('Create wallet','ওয়ালেট তৈরি'),'addFirm(true)','pos'):'')+forms+`<div class=pair><div>${line(kind(0),sum(items,inc))}${line(kind(1),sum(items,cost))}<div class="${profit(items)<0?'neg':'pos'}">${line(t('Net profit','নিট লাভ'),profit(items))}</div>${line(flowName(13),amount(13))}${line(t('Profit less owner draws','উত্তোলন বাদে লাভ'),profit(items)-amount(13))}</div><div>${line(flowName(12),amount(12))}${line(kind(10),amount(10))}${line(kind(11),amount(11))}${line(t('Net investment','নিট বিনিয়োগ'),amount(10)-amount(11))}${line(t('Business wallet balance','ব্যবসার ওয়ালেট ব্যালেন্স'),cash)}</div></div><p>${t('Profit is income minus expenses. Capital, investment principal and draws are separate. Wallet balances include prior months.','আয় থেকে খরচ বাদ দিলে লাভ। মূলধন, বিনিয়োগের আসল ও উত্তোলন আলাদা। ওয়ালেটে আগের মাসের টাকাও আছে।')}</p>`)+(selectedBiz?'<div class=partner-anchor></div>'+partnerPanel(b,items):panel(head(t('Partners','পার্টনার'))+'<p>'+t('Select a business above to manage its partners and distributions.','পার্টনার ও লাভের ভাগ দেখতে উপরে ব্যবসাটি বেছে নাও।')+'</p>'))+panel(head(t('Business history','ব্যবসার ইতিহাস'))+entries(sorted(items))))}
+
+
+document.addEventListener('click',e=>{if(!e.target.closest('aside')||e.target.closest('aside button'))$('aside').classList.remove('open')})
+function currentSkin(){try{let v=Number(localStorage.hfLoginTheme);return [0,1,2].includes(v)?v:0}catch{return 0}}
+function applySkin(){let i=currentSkin();document.body.classList.toggle('dark',i!==1);document.body.setAttribute?.('data-skin',i)}
+applySkin()
+window.addEventListener?.('storage',e=>{if(e.key==='hfLoginTheme')applySkin()})
+const skinNames=['Purple Glass','Mint Growth','Gold Vault']
+function themeMenu(){
+ let fills=['linear-gradient(130deg,#c9b9ff,#6941bf)','linear-gradient(130deg,#ceffed,#00846d)','linear-gradient(130deg,#ffe9b7,#91672f)']
+ pop(t('Appearance','থিম'),skinNames.map((name,i)=>'<button class="themePick" aria-pressed="'+(currentSkin()===i)+'" onclick="setSkin('+i+')"><i style="background:'+fills[i]+'"></i>'+name+(currentSkin()===i?' ✓':'')+'</button>').join(''))
+}
+function setSkin(i){localStorage.hfLoginTheme=i;applySkin();modal.close();render()}
+function themeButton(){return '<button class="icon" aria-label="Appearance" title="Appearance" onclick="themeMenu()"><i class="swatch"></i><span class="themeLabel">'+skinNames[currentSkin()]+'</span></button>'}
+
+
+/*STATEMENT*/
+let reports=[],reportIndex=0,portalActive=false
+function reportRows(r){
+let a=r.monthly,capital=sum(a,x=>x.capital),profit=sum(a,x=>x.profit),taken=sum(a,x=>x.taken),balance=profit-taken
+let rows=[[t('Capital invested','মোট মূলধন'),money(capital)],[t('Profit / loss share','লাভ বা ক্ষতির ভাগ'),money(profit)],[t('Withdrawn','উত্তোলন'),money(taken)],[t('Balance after withdrawals','উত্তোলন বাদে অবশিষ্ট'),money(balance)]]
+rows.push([t('Monthly statement','মাসিক হিসাব')])
+for(let x of [...a].reverse()){
+rows.push([monthName(x.month),x.share+'%',money(x.profit)])
+rows.push([t('Capital','মূলধন')+' '+money(x.capital),t('Draw','উত্তোলন')+' '+money(x.taken)])
+if(x.income!=null)rows.push([t('Business income','ব্যবসার আয়')+' '+money(x.income),t('Expenses','খরচ')+' '+money(x.expense)])
+}
+rows.push([t('Capital and withdrawals','মূলধন ও উত্তোলন')])
+for(let x of r.history)rows.push([x.date,flowName(x.flow),money(x.amount)])
+if(!r.history.length)rows.push([t('No transactions','লেনদেন নেই'),'—'])
+return rows
+}
+function statementBody(r){
+return `<div class="space box"><small>Finance 360° · ${t('Through','পর্যন্ত')} ${monthName(r.through)}</small><h2>${esc(r.business)} · ${esc(r.name)}</h2><p>${t('Each month shows the ownership percentage and allocated profit or loss.','প্রতি মাসে শেয়ার ও প্রাপ্য লাভ বা ক্ষতি দেখানো হয়েছে।')}</p>${reportRows(r).map(a=>a.length===1?`<h3 class=space>${esc(a[0])}</h3>`:`<div class="entry between wrap" style="justify-content:space-between">${a.map(v=>`<span>${esc(v)}</span>`).join('')}</div>`).join('')}</div>`
+}
+function pdfStatement(r){
+let rows=reportRows(r),enc=new TextEncoder(),bytes=s=>enc.encode(s),chunks=[],pos=0,offsets=[0],put=v=>{let x=typeof v==='string'?bytes(v):v;chunks.push(x);pos+=x.length},pages=Math.ceil(rows.length/22),obj=(i,s)=>{offsets[i]=pos;put(i+' 0 obj\n'+s+'\nendobj\n')}
+put('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Count ${pages} /Kids [${Array.from({length:pages},(_,i)=>`${3+i*3} 0 R`).join(' ')}] >>`)
+for(let i=0;i<pages;i++){
+let canvas=document.createElement('canvas');canvas.width=1240;canvas.height=1754;let c=canvas.getContext('2d')
+c.fillStyle='#fff';c.fillRect(0,0,1240,1754);c.fillStyle='#102337';c.fillRect(0,0,1240,244)
+function label(s,x,y,size=29,color='#102337',align='left',w=1080){c.fillStyle=color;c.font=`${size}px sans-serif`;c.textAlign=align;c.fillText(s,x,y,w)}
+label('FINANCE 360°    /    PARTNER STATEMENT',70,67,28,'#65ecc4');label(r.business+'   ·   '+r.name,70,139,43,'white');label(t('Through ','হিসাবের শেষ মাস ')+monthName(r.through),70,204,29,'#e4f4ff')
+rows.slice(i*22,(i+1)*22).forEach((a,j)=>{let y=312+j*60;c.fillStyle=a.length===1?'#d9f5ec':j%2?'#f3f6fa':'white';c.fillRect(52,y-41,1136,57)
+a.forEach((v,k)=>label(v,k===0?70:k===a.length-1?1168:616,y,28,a.length===1?'#006856':'#102337',k===0?'left':k===a.length-1?'right':'center',a.length===3?353:530))})
+label(t('Monthly rows: month, share %, allocated profit / loss','মাসিক সারি · মাস, শেয়ার ও লাভ বা ক্ষতির অংশ'),70,1658,23,'#52657a')
+label(today+'   ·   '+(i+1)+' / '+pages,1168,1706,23,'#52657a','right')
+let data=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.94).split(',')[1]),s=>s.charCodeAt(0)),n=3+i*3,draw='q 595 0 0 842 0 0 cm /Pic Do Q'
+obj(n,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Pic ${n+2} 0 R >> >> /Contents ${n+1} 0 R >>`)
+obj(n+1,`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);offsets[n+2]=pos;put(`${n+2} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${data.length} >>\nstream\n`);put(data);put('\nendstream\nendobj\n')
+}
+let xref=pos;put(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`+offsets.slice(1).map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`)
+download('Statement-'+r.business.slice(0,35)+'-'+r.name.slice(0,30)+'-'+r.through+'.pdf',new Blob(chunks),'application/pdf')
+}
+function ownerStatement(id){
+let b=firmWallet(selectedBiz),p=b.partners.find(z=>z.id===id),r=statement(b,p,d.tx,tab?current:m,p.access?.scope||'own')
+pop(t('Partner statement','পার্টনার স্টেটমেন্ট'),`<button class="primary space" id=pdf>${ic(24)} ${t('Download PDF','PDF ডাউনলোড')}</button>`+statementBody(r));$('#pdf').onclick=()=>pdfStatement(r)
+}
+async function postApi(path,data){
+let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+if(!r.ok)throw Error('Request failed')
+return r.json()
+}
+
+async function grant(id){
+let b=firmWallet(selectedBiz),p=b.partners.find(z=>z.id===id),args={business:b.id,person:id},name=esc(b.firm)+' · '+esc(p.name),call=async extra=>postApi('/invite',{...args,...extra})
+if(d.demo)return pop(t('Invite partner','পার্টনার ইনভাইট'),`<p>${t('Start your own account and save a business before creating a real invite.','আসল ইনভাইটের জন্য নিজের হিসাব শুরু করে ব্যবসা ও পার্টনার সেভ করো।')}</p>`+btn(t('Start my account','নিজের হিসাব শুরু করো'),'setup()','primary space'))
+pop(name,'<p>Loading…</p>')
+let state
+try{state=await call({op:'status'})}catch{return pop(name,'<p>Could not load access. Please sign in again.</p>')}
+if(!modal.open)return
+pop(name,`<p>${t('Read-only partner invitation','শুধু দেখার জন্য ইনভাইট')}</p>${state.email?`<p class=notice>${esc(state.email)} · ${state.active?t('Active','সক্রিয়'):state.expires<Date.now()?t('Expired','মেয়াদ শেষ'):t('Pending','অপেক্ষমান')} · ${state.scope==='summary'?t('With totals','মোট হিসাবসহ'):t('Statement only','শুধু স্টেটমেন্ট')}</p>`:''}<form><div class=space>${field('email',t('Partner email','পার্টনারের ইমেইল'),state.email||'','email','required maxlength=180')}</div><div class=space>${sel('scope',t('Permission','অনুমতি'),state.scope||'own',[['own',t('Own statement and PDF','নিজের স্টেটমেন্ট ও PDF')],['summary',t('Also show business income and expense totals','ব্যবসার মোট আয় ও খরচসহ')]])}</div><p>${t('Includes previous months. A new link replaces the old link and access. Share it privately with the named email address only.','পুরোনো মাসও দেখা যাবে। নতুন লিংক আগের লিংক ও অনুমতি বাতিল করবে। শুধু নির্দিষ্ট ইমেইলের ব্যক্তিকেই লিংকটি পাঠাবে।')}</p><div class="tabs"><button class=primary>${t('Create invite link','ইনভাইট লিংক তৈরি')}</button>${state.email?`<button class=neg type=button id=cancelInvite>${t('Revoke','বাতিল')}</button>`:''}</div></form><p id=errorMsg class=neg></p>${p.access?btn(t('Manage legacy access','আগের লগইন নিয়ন্ত্রণ'),`legacyGrant('${id}')`,'outline'):''}`)
+if(state.email)$('#cancelInvite').onclick=async()=>{try{await call({op:'revoke'});modal.close();notify(t('Access revoked','অনুমতি বাতিল হয়েছে'))}catch{notify('Try again')}}
+$('form').onsubmit=async e=>{e.preventDefault();let f=e.target;f.querySelector('button').disabled=true
+try{let r=await call({...Object.fromEntries(new FormData(f)),op:'invite'}),link='https://hasib-partners.hasib-khan-4982.chatgpt.site/#'+r.token
+pop(name,`<p>${t('One use · 48 hours. Copy now. No email sent automatically.','একবার ব্যবহারযোগ্য · ৪৮ ঘণ্টা। এখনই কপি করো। স্বয়ংক্রিয়ভাবে ইমেইল পাঠানো হয়নি।')}</p><input class=space id=inviteURL onclick="this.select()" readonly value="${esc(link)}"><button class="primary space" id=copyLink>${t('Copy link','লিংক কপি')}</button>`)
+$('#copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('#copyLink').textContent=t('Copied','কপি হয়েছে')}catch{$('#inviteURL').select()}}
+}catch{f.querySelector('button').disabled=false;$('#errorMsg').textContent=t('Check email and try again.','ইমেইল যাচাই করে আবার চেষ্টা করো।')}}
+}
+
+
+function legacyGrant(id){
+let b=firmWallet(selectedBiz),p=b.partners.find(x=>x.id===id),url=location.origin+'/partner'
+pop(t('Partner access','পার্টনার অনুমতি'),`<h3 class=space>${esc(b.firm)} · ${esc(p.name)}</h3><p>${t('Invite as Viewer in site sharing. Ask the partner to sign in below and send their Partner ID. Verify their account before granting access.','সাইট শেয়ারিং থেকে Viewer আমন্ত্রণ দাও। নিচের লিংকে লগইন করে পার্টনারকে আইডি পাঠাতে বলো। অনুমতি দেওয়ার আগে অ্যাকাউন্ট যাচাই করো।')}</p><label class=space>Partner login<input readonly value="${esc(url)}" onclick="this.select()"></label>`+(d.demo?`<p class=space>${t('Access starts after you create your personal ledger. Demo data is private.','নিজের হিসাব শুরু করলে অনুমতি দিতে পারবে। ডেমো শেয়ার হবে না।')}</p>`:`<form><div class=space>${field('code','Partner ID',p.access?.code||'','text','required autocomplete=off')}</div><div class=space>${sel('scope',t('Read-only access','শুধু দেখার অনুমতি'),p.access?.scope,[['own',t('Own statement only','শুধু নিজের স্টেটমেন্ট')],['summary',t('Own statement + business income & expenses','নিজের স্টেটমেন্ট ও ব্যবসার মোট আয়–খরচ')]])}</div><p>${t('Includes past months and PDF downloads. No private notes or other partners’ records.','পুরোনো মাস ও PDF অন্তর্ভুক্ত। ব্যক্তিগত নোট বা অন্যের তথ্য থাকবে না।')}</p><p id=err class=neg></p><div class="between space"><button class=primary>${t('Verify ID','আইডি যাচাই')}</button>${p.access?`<button type=button class=neg id=revoke>${t('Revoke access','অনুমতি বাতিল')}</button>`:''}</div></form>`))
+if(d.demo)return
+let change=access=>{let next=structuredClone(d),w=next.wallets.find(x=>x.id===b.id);w.partners.find(x=>x.id===id).access=access;commit(next,b.firm+' · '+p.name+' · '+(access?access.scope:'Access revoked'))}
+if(p.access)$('#revoke').onclick=()=>change(null)
+$('form').onsubmit=async e=>{e.preventDefault();let f=e.target,code=f.elements.code.value.trim(),scope=f.elements.scope.value
+if(b.partners.some(z=>z.id!==id&&z.access?.code===code))return $('#err').textContent=t('Already assigned in this business','এই ব্যবসায় আইডিটি ব্যবহৃত হয়েছে')
+try{let info=await postApi('/verify',{code});if(!f.isConnected)return;pop(t('Confirm access','অনুমতি নিশ্চিত করো'),`<p>${esc(b.firm)} · ${esc(p.name)}</p><h3 class=space>${esc(info.contact)}</h3><p>${esc([...f.elements.scope.options].find(x=>x.value===scope).textContent)}</p><button id=allow class="primary space">${t('Allow read-only access','দেখার অনুমতি দাও')}</button><p id=err class=neg></p>`);$('#allow').onclick=()=>change({code,scope})}catch{if(f.isConnected)$('#err').textContent=t('Could not verify this Partner ID.','পার্টনার আইডি যাচাই করা যায়নি।')}}
+}
+let portalVersion=0
+async function portal(){
+let tick=++portalVersion;portalActive=true;document.body.classList.add('portal');$('main').innerHTML='<article>Finance 360° · Partner login…</article>';reports=[]
+try{
+let profile=await postApi('/register',{}),res=await fetch('/statement?month='+encodeURIComponent(m));if(!res.ok)throw Error()
+let data=await res.json();if(tick!==portalVersion)return
+reports=data.reports;reportIndex=Math.min(reportIndex,Math.max(0,reports.length-1))
+$('main').innerHTML=`<article style="max-width:850px">${head('Finance 360°',btn(bn?'EN':'বাংলা',"bn=!bn;localStorage.financeLanguage=bn?'bn':'en';portal()",'outline'))}${panel(head(t('Partner login','পার্টনার লগইন'),'<a target="_top" href="/signout-with-chatgpt?return_to=/partner">Sign out</a>')+`<p>${esc(profile.contact)} · ${t('Read only','শুধু দেখা যাবে')}</p><label class=space>Partner ID<input readonly onclick="this.select()" value="${esc(profile.code)}"></label><p>${t('Send this ID to the owner to request access.','অনুমতি পেতে মালিককে এই আইডি পাঠাও।')}</p>`+btn(t('Refresh','রিফ্রেশ'),'portal()','outline space'))}${reports.length?`<div class="space row wrap">${sel('report',title(8),reportIndex,reports.map((x,i)=>[i,x.business]))}${field('month',t('Through','শেষ মাস'),m,'month','max="'+current+'"')}<button class=primary id=pdf>${ic(24)} PDF</button></div><div id=report></div>`:panel(t('No statements shared with this account.','এই অ্যাকাউন্টের জন্য কোনো স্টেটমেন্ট শেয়ার করা হয়নি।'))}</article>`
+if(reports.length){let paint=()=>$('#report').innerHTML=statementBody(reports[reportIndex]);paint();$('[name=report]').onchange=e=>{reportIndex=+e.target.value;paint()};$('[name=month]').onchange=e=>{if(e.target.value){m=e.target.value;portal()}};$('#pdf').onclick=async()=>{let view=reports[reportIndex];try{let response=await fetch('/statement?month='+encodeURIComponent(m));let fresh=(await response.json()).reports.find(z=>z.business===view.business&&z.name===view.name);if(!fresh)return portal();pdfStatement(fresh)}catch{portal()}}}
+}catch{if(tick===portalVersion)$('main').innerHTML='<article>Access unavailable. <a href="/partner">Sign in again</a></article>'}
+}
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+document.addEventListener('visibilitychange',()=>{if(portalActive){if(document.hidden){portalVersion++;reports=[];$('main').innerHTML=''}else portal()}})
+
+
+async function boot(){try{let status=await fetch('/login-status');if(!status.ok)throw Error();let info=await status.json();if(info.partner)return portal()
+if(location.pathname==='/partner'){document.body.classList.add('portal');$('main').innerHTML='<article><h1>Partner login</h1>'+panel(t('You are using the owner account. Partners sign in here with their own invited account.','তুমি মালিকের অ্যাকাউন্টে আছ। পার্টনাররা নিজেদের আমন্ত্রিত অ্যাকাউন্ট দিয়ে এখানে লগইন করবে।')+'<p><a href="/">Dashboard</a></p>')+'</article>';return}
+let r=await fetch('/ledger');if(!r.ok)throw Error();let s=await r.json();revision=s.revision;d=s.data?JSON.parse(s.data):sample();ready=true;if(location.search.includes('loans=1'))page=3;render()}catch(e){$('main').innerHTML=panel('Could not load ledger. '+btn('Retry','location.reload()'));console.error(e)}}
+boot()
+
+</script></body></html>
